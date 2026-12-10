@@ -11,26 +11,35 @@ layout: default
 
       <div class="contact__whatsapp">
         <a class="btn btn--primary btn--lg" href="{{ wa_url }}" target="_blank" rel="noopener">{% include icon.html name="whatsapp" %}{{ t.contact.button }}</a>
-        <p class="contact__number"><span>{{ t.contact.whatsapp_label }}</span> {{ s.whatsapp_display }}</p>
+        <p class="contact__number"><span>{{ t.contact.whatsapp_label }}</span> {{ s.whatsapp_visivel }}</p>
       </div>
 
-      {%- if has_email %}
-      <p class="contact__email">{{ t.contact.email_label }} <a href="mailto:{{ s.email }}">{{ s.email }}</a></p>
+      {%- comment %} Quieter alternatives. The email only appears once it is filled in _data/configuracao.yml. {% endcomment %}
+      {%- if has_email or has_instagram %}
+      <ul class="contact__alt" role="list">
+        {%- if has_email %}
+        <li>{% include icon.html name="mail" %}<span>{{ t.contact.email_label }} <a href="mailto:{{ s.email }}">{{ s.email }}</a></span></li>
+        {%- endif %}
+        {%- if has_instagram %}
+        <li>{% include icon.html name="instagram" %}<span>{{ t.contact.instagram_label }}: <a href="{{ s.instagram_url }}" target="_blank" rel="noopener">{{ s.instagram_nome }}<span class="visually-hidden"> ({{ t.ui.new_tab }})</span></a></span></li>
+        {%- endif %}
+      </ul>
       {%- endif %}
 
       <p class="note">{% include icon.html name="info" %}<span>{{ t.contact.notice }}</span></p>
     </div>
     <div class="contact__media">
-      {% include photo.html slot="detail" shape="tall" eager=true %}
+      {% include photo.html slot="pormenor-maos" shape="tall" eager=true %}
     </div>
   </div>
 </section>
 
-<section class="section section--sand" aria-labelledby="locations-title">
+{%- comment %} Areas only: no map while there is no public address. {% endcomment %}
+<section class="section section--sand" aria-labelledby="where-title">
   <div class="container">
     <header class="section-head">
-      <h2 id="locations-title">{{ t.contact.locations_title }}</h2>
+      <h2 id="where-title">{{ t.contact.locations_title }}</h2>
     </header>
-    {% include locations.html %}
+    {% include where.html %}
   </div>
 </section>

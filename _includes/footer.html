@@ -1,5 +1,6 @@
-{%- assign nav_ids = "home,about,areas,approach,contact" | split: "," -%}
-{%- assign regulator = s.legal.regulator[lang] -%}
+{%- assign nav_ids = "home,about,areas,home_visits,approach,faq,contact" | split: "," -%}
+{%- assign ers = s.ers_registo | default: "" | append: "" | strip -%}
+{%- assign complaints_url = s.livro_reclamacoes_url | default: "" | strip -%}
 <footer class="site-footer">
   <div class="container">
     <div class="site-footer__grid">
@@ -11,20 +12,28 @@
       <div>
         <h2 class="site-footer__title">{{ t.footer.contacts_title }}</h2>
         <ul role="list">
-          <li><a href="{{ wa_url }}" target="_blank" rel="noopener">WhatsApp</a> <span class="site-footer__muted">{{ s.whatsapp_display }}</span></li>
+          <li><a href="{{ wa_url }}" target="_blank" rel="noopener">WhatsApp</a> <span class="site-footer__muted">{{ s.whatsapp_visivel }}</span></li>
           {%- if has_email %}
           <li><a href="mailto:{{ s.email }}">{{ s.email }}</a></li>
+          {%- endif %}
+          {%- if has_instagram %}
+          <li><a class="site-footer__social" href="{{ s.instagram_url }}" target="_blank" rel="noopener">{% include icon.html name="instagram" %}<span>Instagram <span class="site-footer__muted">{{ s.instagram_nome }}</span></span></a></li>
           {%- endif %}
         </ul>
       </div>
 
       <div>
         <h2 class="site-footer__title">{{ t.footer.zones_title }}</h2>
-        <ul role="list">
-          {%- for place in t.locations.items %}
-          <li>{{ place.name }} <span class="site-footer__muted">({{ place.zone }})</span></li>
-          {%- endfor %}
-        </ul>
+        <dl class="site-footer__zones">
+          <div>
+            <dt>{{ t.footer.clinic_label }}</dt>
+            <dd>{{ t.where.clinic.name }} ({{ t.where.clinic.zone }}){% if clinic_address != "" %}<br>{{ clinic_address | escape }}{% endif %}</dd>
+          </div>
+          <div>
+            <dt>{{ t.footer.home_label }}</dt>
+            <dd>{{ zones_all_text }}</dd>
+          </div>
+        </dl>
       </div>
 
       <div>
@@ -33,7 +42,7 @@
           {%- for id in nav_ids %}
           <li><a href="{{ routes[id][lang] | relative_url }}">{{ t.nav[id] }}</a></li>
           {%- endfor %}
-          {%- if lang_articles.size > 0 %}
+          {%- if lang_articles_on %}
           <li><a href="{{ routes.articles[lang] | relative_url }}">{{ t.nav.articles }}</a></li>
           {%- endif %}
         </ul>
@@ -44,15 +53,16 @@
       <p>© {{ site.time | date: "%Y" }} {{ t.identity.name }}. {{ t.footer.rights }}</p>
       <ul role="list">
         <li><a href="{{ routes.privacy[lang] | relative_url }}">{{ t.footer.privacy }}</a></li>
+        <li><a href="{{ routes.privacy[alt_lang] | relative_url }}" lang="{{ site.data[alt_lang].meta.html_lang }}" hreflang="{{ site.data[alt_lang].meta.html_lang }}">{{ t.footer.privacy_other }}</a></li>
         {%- if needs_consent %}
         <li><button type="button" class="link-button" data-cookie-settings>{{ t.footer.cookie_settings }}</button></li>
         {%- endif %}
-        {%- if s.legal.complaints_book_url and s.legal.complaints_book_url != "" %}
-        <li><a href="{{ s.legal.complaints_book_url }}" target="_blank" rel="noopener">{{ t.footer.complaints_book }}</a></li>
+        {%- if complaints_url != "" %}
+        <li><a href="{{ complaints_url }}" target="_blank" rel="noopener">{{ t.footer.complaints_book }}</a></li>
         {%- endif %}
       </ul>
-      {%- if regulator and regulator != "" %}
-      <p class="site-footer__legal">{{ regulator }}</p>
+      {%- if ers != "" %}
+      <p class="site-footer__legal">{{ t.footer.ers }} {{ ers | escape }}</p>
       {%- endif %}
     </div>
   </div>

@@ -2,12 +2,48 @@
 layout: default
 ---
 {%- include vars.html -%}
+{%- comment -%}
+  One article. The header of each Markdown file in /artigos/ supplies: titulo,
+  data_publicacao, data_revisao, resumo, tema, idioma, fontes (and optionally traducao).
+{%- endcomment -%}
 <article class="page-hero page-hero--prose">
   <div class="container">
     <div class="prose">
+      {%- if lang_articles_on %}
       <p class="eyebrow"><a href="{{ routes.articles[lang] | relative_url }}">{{ t.articles.back }}</a></p>
-      <h1>{{ page.title }}</h1>
+      {%- endif %}
+      <h1>{% include nb.html text=page.titulo %}</h1>
+      <ul class="prose__meta" role="list">
+        <li>{{ t.articles.author }}</li>
+        {%- if page.tema %}
+        <li>{{ t.articles.topic }}: {{ page.tema }}</li>
+        {%- endif %}
+        {%- if page.data_publicacao %}
+        <li>{{ t.articles.published }} <time datetime="{{ page.data_publicacao | date: '%Y-%m-%d' }}">{% include date.html d=page.data_publicacao %}</time></li>
+        {%- endif %}
+        {%- if page.data_revisao %}
+        <li>{{ t.articles.revised }} <time datetime="{{ page.data_revisao | date: '%Y-%m-%d' }}">{% include date.html d=page.data_revisao %}</time></li>
+        {%- endif %}
+      </ul>
+      {%- if page.resumo %}
+      <p class="prose__lead">{{ page.resumo }}</p>
+      {%- endif %}
 {{ content }}
+      {%- if page.fontes and page.fontes.size > 0 %}
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">{{ t.articles.sources }}</h2>
+        <ol>
+          {%- for fonte in page.fontes %}
+          <li>
+            {%- if fonte.texto %}{{ fonte.texto }}{% if fonte.url and fonte.url != "" %} <a href="{{ fonte.url }}" target="_blank" rel="noopener">{{ fonte.url }}</a>{% endif %}
+            {%- else %}{{ fonte }}
+            {%- endif -%}
+          </li>
+          {%- endfor %}
+        </ol>
+      </section>
+      {%- endif %}
+      <p class="note">{% include icon.html name="info" %}<span>{{ t.articles.note }}</span></p>
     </div>
   </div>
 </article>

@@ -1,0 +1,7 @@
+{%- comment %} The home-visit zones as a list, in the configured order, highlighted ones marked. {% endcomment -%}
+<ul class="zones" role="list">
+  {%- for zone in s.zonas_domicilio %}
+  {%- assign zone_is_top = zone.destaque | append: "" %}
+  <li{% if zone_is_top == "true" %} class="is-top"{% endif %}>{{ zone.nome }}{% if zone.nota and zone.nota != "" %} <span>({{ zone.nota }})</span>{% endif %}</li>
+  {%- endfor %}
+</ul>

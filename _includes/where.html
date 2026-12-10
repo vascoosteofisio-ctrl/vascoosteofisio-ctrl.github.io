@@ -1,0 +1,43 @@
+{%- comment -%}
+  "Onde atendo": the clinic and home visits. The clinic card shows the street address
+  only once `morada_consultorio` is filled in _data/configuracao.yml; until then it
+  shows the area and a note. Never a map, opening hours or a call button.
+  Param: buttons (true to add the WhatsApp button to each card).
+{%- endcomment -%}
+<ul class="locations" role="list">
+  <li class="location">
+    <div class="location__body">
+      <p class="location__zone">{% include icon.html name="pin" %}{{ t.where.clinic.label }}</p>
+      <h3 class="location__name">{{ t.where.clinic.name }} <span>({{ t.where.clinic.zone }})</span></h3>
+      {%- if clinic_address != "" %}
+      <p class="location__note location__note--address">{{ clinic_address | escape }}</p>
+      {%- else %}
+      <p class="location__note">{{ t.where.clinic.note }}</p>
+      {%- endif %}
+    </div>
+    {%- if include.buttons %}
+    <a class="btn btn--ghost" href="{{ wa_booking_url }}" target="_blank" rel="noopener">{% include icon.html name="whatsapp" %}{{ t.ui.whatsapp_cta }}</a>
+    {%- endif %}
+  </li>
+  <li class="location">
+    <div class="location__body">
+      <p class="location__zone">{% include icon.html name="home" %}{{ t.where.home.label }}</p>
+      {%- if zones_top_text != "" %}
+      <h3 class="location__name">{{ zones_top_text }}</h3>
+      {%- if zones_rest_text != "" %}
+      <p class="location__note">{{ t.where.home.also }} {{ zones_rest_text }}.</p>
+      {%- endif %}
+      {%- else %}
+      <h3 class="location__name">{{ t.where.home.fallback_name }}</h3>
+      <p class="location__note">{{ zones_all_text }}.</p>
+      {%- endif %}
+      <a class="more-link" href="{{ routes.home_visits[lang] | relative_url }}">{{ t.where.home.link }}{% include icon.html name="arrow" %}</a>
+    </div>
+    {%- if include.buttons %}
+    <a class="btn btn--ghost" href="{{ wa_booking_url }}" target="_blank" rel="noopener">{% include icon.html name="whatsapp" %}{{ t.ui.whatsapp_cta }}</a>
+    {%- endif %}
+  </li>
+</ul>
+{%- if belem_line != "" %}
+<p class="where-extra">{{ belem_line }}</p>
+{%- endif %}

@@ -1,19 +1,100 @@
 {%- comment -%}
   Shared variables. Jekyll renders each layout in its own pass, so every layout
   starts with `include vars.html`; includes rendered inside it see the same values.
+  Everything editable comes from _data/configuracao.yml (`s`).
 {%- endcomment -%}
-{%- assign lang = page.lang | default: "pt" -%}
+{%- assign lang = page.lang | default: page.idioma | default: "pt" -%}
 {%- assign t = site.data[lang] -%}
-{%- assign s = site.data.settings -%}
+{%- assign s = site.data.configuracao -%}
 {%- assign routes = site.data.routes -%}
 {%- if lang == "pt" -%}{%- assign alt_lang = "en" -%}{%- else -%}{%- assign alt_lang = "pt" -%}{%- endif -%}
-{%- capture wa_url -%}https://wa.me/{{ s.whatsapp_number }}?text={{ t.whatsapp.message | url_encode | replace: "+", "%20" }}{%- endcapture -%}
+
+{%- comment %} WhatsApp: one number, two prefilled messages. The home-visits page uses the second one everywhere. {% endcomment -%}
+{%- capture wa_booking_url -%}https://wa.me/{{ s.whatsapp_numero }}?text={{ t.whatsapp.message | url_encode | replace: "+", "%20" }}{%- endcapture -%}
+{%- capture wa_home_url -%}https://wa.me/{{ s.whatsapp_numero }}?text={{ t.whatsapp.home_message | url_encode | replace: "+", "%20" }}{%- endcapture -%}
+{%- assign wa_url = wa_booking_url -%}
+{%- if page.page_id == "home_visits" -%}{%- assign wa_url = wa_home_url -%}{%- endif -%}
+
+{%- comment %} Optional fields: an empty one hides its block. {% endcomment -%}
 {%- assign has_ga = false -%}
 {%- if s.google_analytics_id and s.google_analytics_id != "" -%}{%- assign has_ga = true -%}{%- endif -%}
+{%- capture reviews_widget -%}{% include widget-avaliacoes.html %}{%- endcapture -%}
+{%- assign reviews_widget = reviews_widget | strip -%}
 {%- assign has_widget = false -%}
-{%- if s.google_reviews_widget and s.google_reviews_widget != "" -%}{%- assign has_widget = true -%}{%- endif -%}
+{%- if reviews_widget != "" -%}{%- assign has_widget = true -%}{%- endif -%}
 {%- assign needs_consent = false -%}
 {%- if has_ga or has_widget -%}{%- assign needs_consent = true -%}{%- endif -%}
 {%- assign has_email = false -%}
 {%- if s.email and s.email != "" -%}{%- assign has_email = true -%}{%- endif -%}
-{%- assign lang_articles = site.articles | where: "lang", lang | sort: "date" | reverse -%}
+{%- assign has_instagram = false -%}
+{%- if s.instagram_url and s.instagram_url != "" -%}{%- assign has_instagram = true -%}{%- endif -%}
+{%- assign clinic_address = s.morada_consultorio | default: "" | strip -%}
+{%- assign belem_line = s.linha_belem[lang] | default: "" | strip -%}
+
+{%- comment %} Home-visit zones, in the configured order: highlighted ones, the rest, and all of them, as readable lists. {% endcomment -%}
+{%- assign zones_top = "" -%}
+{%- assign zones_rest = "" -%}
+{%- assign zones_all = "" -%}
+{%- for zone in s.zonas_domicilio -%}
+  {%- capture zone_label -%}{{ zone.nome }}{% if zone.nota and zone.nota != "" %} ({{ zone.nota }}){% endif %}{%- endcapture -%}
+  {%- assign zone_is_top = zone.destaque | append: "" -%}
+  {%- assign zones_all = zones_all | append: zone_label | append: "|" -%}
+  {%- if zone_is_top == "true" -%}
+    {%- assign zones_top = zones_top | append: zone_label | append: "|" -%}
+  {%- else -%}
+    {%- assign zones_rest = zones_rest | append: zone_label | append: "|" -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- include join.html list=zones_all -%}{%- assign zones_all_text = joined -%}
+{%- include join.html list=zones_top -%}{%- assign zones_top_text = joined -%}
+{%- include join.html list=zones_rest -%}{%- assign zones_rest_text = joined -%}
+
+{%- comment -%}
+  Articles are the Markdown files in /artigos/ (Portuguese) and /artigos/en/ (English).
+  The section stays hidden (no menu, footer or sitemap entry, and noindex) until the
+  number of published Portuguese articles reaches `artigos_minimo`. The English index
+  additionally needs its own page to be published and at least one English article.
+{%- endcomment -%}
+{%- assign all_articles = site.pages | where: "page_id", "article" -%}
+{%- assign pt_articles = all_articles | where: "idioma", "pt" | sort: "data_publicacao" | reverse -%}
+{%- assign en_articles = all_articles | where: "idioma", "en" | sort: "data_publicacao" | reverse -%}
+{%- assign articles_min = s.artigos_minimo | default: 3 | plus: 0 -%}
+{%- assign articles_on = false -%}
+{%- if pt_articles.size > 0 and pt_articles.size >= articles_min -%}{%- assign articles_on = true -%}{%- endif -%}
+{%- assign en_index = site.pages | where: "page_id", "articles" | where: "lang", "en" | first -%}
+{%- assign articles_on_en = false -%}
+{%- if articles_on and en_index and en_articles.size > 0 -%}{%- assign articles_on_en = true -%}{%- endif -%}
+{%- if lang == "en" -%}
+  {%- assign lang_articles = en_articles -%}{%- assign lang_articles_on = articles_on_en -%}
+{%- else -%}
+  {%- assign lang_articles = pt_articles -%}{%- assign lang_articles_on = articles_on -%}
+{%- endif -%}
+
+{%- comment -%}
+  Width from which the menu is shown in one line. With the extra "Artigos" entry the
+  menu is longer and needs a wider screen. Used by main.css and main.js.
+{%- endcomment -%}
+{%- assign nav_min = "80rem" -%}
+{%- if articles_on -%}{%- assign nav_min = "86rem" -%}{%- endif -%}
+
+{%- comment -%}
+  The same page in the other language (hreflang and the PT / EN switch). Regular pages
+  always have both versions. The articles index and each article only when the other
+  version really exists: an article names its translation in `traducao`.
+{%- endcomment -%}
+{%- assign alt_pt = "" -%}
+{%- assign alt_en = "" -%}
+{%- if page.page_id == "article" -%}
+  {%- if page.traducao -%}
+    {%- assign counterpart_name = page.traducao | append: ".md" -%}
+    {%- for other in all_articles -%}
+      {%- if other.idioma == alt_lang and other.name == counterpart_name -%}
+        {%- if lang == "pt" -%}{%- assign alt_pt = page.url -%}{%- assign alt_en = other.url -%}{%- else -%}{%- assign alt_pt = other.url -%}{%- assign alt_en = page.url -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- elsif page.page_id == "articles" -%}
+  {%- if articles_on_en -%}{%- assign alt_pt = routes.articles.pt -%}{%- assign alt_en = routes.articles.en -%}{%- endif -%}
+{%- elsif routes[page.page_id] -%}
+  {%- assign alt_pt = routes[page.page_id].pt -%}{%- assign alt_en = routes[page.page_id].en -%}
+{%- endif -%}

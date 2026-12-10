@@ -1,0 +1,13 @@
+{%- comment -%}
+  Turns "A|B|C|" into "A, B e C" (or "A, B and C"). Sets `joined`.
+{%- endcomment -%}
+{%- assign join_items = include.list | split: "|" -%}
+{%- assign joined = "" -%}
+{%- for join_item in join_items -%}
+  {%- assign joined = joined | append: join_item -%}
+  {%- if forloop.rindex == 2 -%}
+    {%- assign joined = joined | append: " " | append: t.ui.and | append: " " -%}
+  {%- elsif forloop.last == false -%}
+    {%- assign joined = joined | append: ", " -%}
+  {%- endif -%}
+{%- endfor -%}

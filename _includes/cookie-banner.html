@@ -1,6 +1,8 @@
 {%- comment -%}
-  Only rendered when something actually needs consent (Analytics ID or reviews
-  widget filled in settings.yml). Both choices carry the same visual weight.
+  Only rendered when something actually needs consent: an Analytics ID in
+  _data/configuracao.yml, or widget code pasted into widget-avaliacoes.html.
+  Until then the site sets no cookies and shows no banner.
+  Both choices carry the same visual weight.
 {%- endcomment -%}
 {%- if needs_consent %}
 <div class="cookie-banner" role="region" aria-label="{{ t.cookies.label }}" data-cookie-banner hidden>

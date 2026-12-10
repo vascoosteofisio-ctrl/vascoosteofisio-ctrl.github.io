@@ -6,7 +6,13 @@ layout: default
   <div class="container hero__grid">
     <div class="hero__text">
       <h1 class="hero__title">{{ t.identity.name }} <span class="hero__subtitle">{{ t.identity.tagline }}</span></h1>
+      <p class="hero__designation">{{ t.identity.designation }}</p>
       <p class="hero__lead">{{ t.home.hero.lead }}</p>
+      <p class="hero__location">
+        <span>{% include icon.html name="pin" %}{{ t.home.hero.location_clinic }}</span>
+        <span class="hero__location-sep" aria-hidden="true">·</span>
+        <span>{% include icon.html name="home" %}{{ t.home.hero.location_home }}</span>
+      </p>
       <p class="hero__body">{{ t.home.hero.text }}</p>
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href="{{ wa_url }}" target="_blank" rel="noopener">{% include icon.html name="whatsapp" %}{{ t.home.hero.primary }}</a>
@@ -14,7 +20,7 @@ layout: default
       </div>
     </div>
     <div class="hero__media">
-      {% include photo.html slot="portrait" shape="arch" eager=true %}
+      {% include photo.html slot="retrato-hero" shape="arch" eager=true %}
     </div>
   </div>
 </section>
@@ -27,14 +33,29 @@ layout: default
     </header>
     <ul class="cards" role="list">
       {%- for item in t.areas.items %}
+      {%- if item.card_title %}
       <li class="card{% if item.highlight %} card--highlight{% endif %}">
         <span class="card__num" aria-hidden="true">0{{ forloop.index }}</span>
-        <h3 class="card__title"><a href="{{ routes.areas[lang] | relative_url }}#{{ item.id }}">{{ item.card_title }}</a></h3>
+        <h3 class="card__title"><a href="{{ routes.areas[lang] | relative_url }}#{{ item.id }}">{% include nb.html text=item.card_title %}</a></h3>
         <p class="card__text">{{ item.card_text }}</p>
         <span class="card__more" aria-hidden="true">{{ t.ui.learn_more }}{% include icon.html name="arrow" %}</span>
       </li>
+      {%- endif %}
       {%- endfor %}
     </ul>
+  </div>
+</section>
+
+<section class="section section--strip" aria-labelledby="home-visits-title">
+  <div class="container">
+    <div class="strip">
+      <div class="strip__text">
+        <p class="eyebrow">{{ t.nav.home_visits }}</p>
+        <h2 id="home-visits-title">{{ t.home.home_visits.title }}</h2>
+        <p>{{ t.home.home_visits.text }}</p>
+      </div>
+      <a class="btn btn--primary" href="{{ routes.home_visits[lang] | relative_url }}">{{ t.home.home_visits.button }}{% include icon.html name="arrow" %}</a>
+    </div>
   </div>
 </section>
 
@@ -42,7 +63,7 @@ layout: default
   <div class="container split">
     <div class="split__text">
       <p class="eyebrow">{{ t.home.approach.eyebrow }}</p>
-      <h2 id="approach-title">{{ t.home.approach.title }}</h2>
+      <h2 id="approach-title">{% include nb.html text=t.home.approach.title %}</h2>
       <p>{{ t.home.approach.text }}</p>
       <ol class="elements" role="list">
         {%- for element in t.home.approach.elements %}
@@ -52,7 +73,7 @@ layout: default
       <a class="btn btn--ghost" href="{{ routes.approach[lang] | relative_url }}">{{ t.home.approach.button }}{% include icon.html name="arrow" %}</a>
     </div>
     <div class="split__media">
-      {% include photo.html slot="manual_therapy" shape="tall" %}
+      {% include photo.html slot="terapia-manual" shape="tall" %}
     </div>
   </div>
 </section>
@@ -61,22 +82,22 @@ layout: default
   <div class="container split split--reverse">
     <div class="split__text">
       <p class="eyebrow">{{ t.home.about.eyebrow }}</p>
-      <h2 id="about-title">{{ t.home.about.title }}</h2>
+      <h2 id="about-title">{% include nb.html text=t.home.about.title %}</h2>
       <p>{{ t.home.about.text }}</p>
       <a class="btn btn--ghost" href="{{ routes.about[lang] | relative_url }}">{{ t.home.about.button }}{% include icon.html name="arrow" %}</a>
     </div>
     <div class="split__media">
-      {% include photo.html slot="assessment" shape="wide" %}
+      {% include photo.html slot="avaliacao" shape="wide" %}
     </div>
   </div>
 </section>
 
-<section class="section section--sand" aria-labelledby="locations-title">
+<section class="section section--sand" aria-labelledby="where-title">
   <div class="container">
     <header class="section-head">
-      <h2 id="locations-title">{{ t.locations.title }}</h2>
+      <h2 id="where-title">{{ t.where.title }}</h2>
     </header>
-    {% include locations.html buttons=true %}
+    {% include where.html buttons=true %}
   </div>
 </section>
 
@@ -84,15 +105,22 @@ layout: default
   <div class="container">
     <div class="reviews{% if has_widget %} reviews--widget{% endif %}">
       <h2 id="reviews-title" class="reviews__title">{{ t.home.reviews.title }}</h2>
+      {%- comment -%}
+        ════════ WIDGET DE AVALIAÇÕES DO GOOGLE ════════
+        O código do widget cola-se no ficheiro _includes/widget-avaliacoes.html
+        (as instruções estão dentro desse ficheiro). Enquanto ele estiver vazio,
+        este bloco não aparece e fica só o botão para o Google, mais abaixo.
+        O código fica inerte dentro de <template> até o visitante aceitar os
+        conteúdos externos. Nunca se escrevem avaliações à mão nesta página.
+      {%- endcomment -%}
       {%- if has_widget %}
-      {%- comment %} The widget markup stays inert inside <template> until the visitor consents. {% endcomment %}
       <div class="reviews__widget" data-reviews-slot>
         <p>{{ t.home.reviews.consent_text }}</p>
         <button type="button" class="btn btn--ghost btn--sm" data-consent-external>{{ t.home.reviews.consent_button }}</button>
       </div>
-      <template id="reviews-widget-template">{{ s.google_reviews_widget }}</template>
+      <template id="reviews-widget-template">{{ reviews_widget }}</template>
       {%- endif %}
-      <a class="btn btn--ghost" href="{{ s.google_reviews_url }}" target="_blank" rel="noopener">{{ t.home.reviews.button }}{% include icon.html name="external" %}<span class="visually-hidden"> ({{ t.ui.new_tab }})</span></a>
+      <a class="btn btn--ghost" href="{{ s.google_avaliacoes_url }}" target="_blank" rel="noopener">{{ t.home.reviews.button }}{% include icon.html name="external" %}<span class="visually-hidden"> ({{ t.ui.new_tab }})</span></a>
     </div>
   </div>
 </section>

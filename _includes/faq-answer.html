@@ -1,0 +1,36 @@
+{%- comment -%}
+  Works out the answer to one frequently asked question. Sets `faq_text`, which is
+  empty when the question depends on a field of _data/configuracao.yml that has not
+  been filled in: the caller then leaves the question out.
+  Markers in the answer: %campo% %whatsapp% %zonas% %belem% %material%
+  With `dados=true` (structured data) the Belém line is left out: Belém is shown to
+  visitors but is not part of the data given to search engines.
+{%- endcomment -%}
+{%- assign faq_text = include.item.a | default: "" -%}
+{%- if include.item.campo -%}
+  {%- assign faq_value = s[include.item.campo][lang] | default: "" | strip -%}
+  {%- if faq_value == "" -%}
+    {%- assign faq_text = "" -%}
+  {%- else -%}
+    {%- if include.item.inline -%}
+      {%- comment %} The value sits inside a sentence: lower-case start, no closing full stop. {% endcomment -%}
+      {%- assign faq_last = faq_value | slice: -1 -%}
+      {%- if faq_last == "." -%}{%- assign faq_size = faq_value.size | minus: 1 -%}{%- assign faq_value = faq_value | slice: 0, faq_size -%}{%- endif -%}
+      {%- assign faq_first = faq_value | slice: 0 | downcase -%}
+      {%- assign faq_rest = faq_value | slice: 1, faq_value.size -%}
+      {%- assign faq_value = faq_first | append: faq_rest -%}
+    {%- endif -%}
+    {%- if faq_text == "" -%}
+      {%- assign faq_text = faq_value -%}
+    {%- else -%}
+      {%- assign faq_text = faq_text | replace: "%campo%", faq_value -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if faq_text contains "%" -%}
+  {%- assign faq_material = s.material_domicilio[lang] | default: "" | strip -%}
+  {%- assign faq_belem = belem_line -%}
+  {%- if include.dados -%}{%- assign faq_belem = "" -%}{%- endif -%}
+  {%- assign faq_text = faq_text | replace: "%whatsapp%", s.whatsapp_visivel | replace: "%zonas%", zones_all_text | replace: "%belem%", faq_belem | replace: "%material%", faq_material -%}
+{%- endif -%}
+{%- assign faq_text = faq_text | replace: "  ", " " | strip -%}

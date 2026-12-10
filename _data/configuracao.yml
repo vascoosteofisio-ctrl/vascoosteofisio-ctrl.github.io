@@ -1,0 +1,217 @@
+# ════════════════════════════════════════════════════════════════════
+#  CONFIGURAÇÃO DO SITE — todos os dados editáveis estão neste ficheiro
+#
+#  Como editar
+#  • Altere apenas o que está entre aspas, à direita dos dois pontos.
+#  • Mantenha as aspas e os espaços no início de cada linha.
+#  • Um campo com "" está vazio: o bloco ou a pergunta correspondente
+#    NÃO aparece no site. Nunca aparece texto provisório.
+#  • Os campos assinalados com  ✏️ PREENCHER  estão à espera de dados.
+#  • Onde existem as linhas "pt:" e "en:", escreva o texto em português
+#    e em inglês. Se "en:" ficar vazio, o bloco fica oculto só na
+#    versão inglesa.
+#
+#  Os textos das páginas (títulos, parágrafos, perguntas frequentes)
+#  estão em _data/pt.yml e _data/en.yml. Ver o README.md.
+# ════════════════════════════════════════════════════════════════════
+
+
+# ─── 1. CONTACTOS ───────────────────────────────────────────────────
+
+# Número do WhatsApp: só algarismos, com o indicativo do país (351).
+# Todos os botões de WhatsApp do site são construídos a partir daqui.
+whatsapp_numero: "351966676181"
+
+# O mesmo número, tal como deve aparecer escrito no site.
+whatsapp_visivel: "+351 966 676 181"
+
+# ✏️ PREENCHER — endereço de email. Enquanto estiver vazio, o email
+# não aparece em nenhuma página.
+email: ""
+
+# Instagram: endereço do perfil e nome tal como deve aparecer.
+instagram_url: "https://www.instagram.com/vascoliveira_ft/"
+instagram_nome: "@vascoliveira_ft"
+
+# Ligação para as avaliações no Google (botão "Ver todas as avaliações
+# no Google").
+google_avaliacoes_url: "https://share.google/wOVhxLzEp3rE7Z21M"
+
+
+# ─── 2. LOCAIS E ZONAS ──────────────────────────────────────────────
+
+# ✏️ PREENCHER — morada do consultório em Fernão Ferro, numa só linha.
+# Enquanto estiver vazia, o site mostra apenas a zona e a frase
+# "A morada exata é indicada no momento da marcação."
+# Depois de preenchida, a morada passa a aparecer no cartão do
+# consultório, no rodapé e nos dados que o Google lê, e essa frase
+# deixa de aparecer.
+morada_consultorio: ""
+
+# Linha sobre Belém (página inicial, Contactos e Perguntas Frequentes).
+# Para a retirar do site, apague o texto e deixe "" nas duas línguas.
+linha_belem:
+  pt: "Também atendo em Belém (Lisboa), mediante marcação."
+  en: "I also see patients in Belém (Lisbon), by appointment."
+
+# Zonas onde faz domicílios, PELA ORDEM em que devem aparecer.
+# • nome      — nome da zona
+# • destaque  — true para as zonas em destaque, false para as restantes
+# • nota      — opcional; aparece entre parênteses a seguir ao nome
+# Para acrescentar uma zona, copie as três linhas de uma zona existente.
+zonas_domicilio:
+  - nome: "Aroeira"
+    destaque: true
+    nota: ""
+  - nome: "Fonte da Telha"
+    destaque: true
+    nota: ""
+  - nome: "Charneca da Caparica"
+    destaque: false
+    nota: "Almada"
+  - nome: "Fernão Ferro"
+    destaque: false
+    nota: ""
+  - nome: "Seixal"
+    destaque: false
+    nota: ""
+
+
+# ─── 3. CONSULTAS: DURAÇÃO, PREÇOS E CONDIÇÕES ──────────────────────
+# Cada campo vazio oculta o bloco e a pergunta frequente respetiva.
+
+# ✏️ PREENCHER — duração da primeira consulta. Escreva só a duração,
+# em minúsculas e sem ponto final, porque o texto é encaixado na frase
+# "A primeira consulta dura …". Formato: "cerca de XX minutos".
+duracao_primeira_consulta:
+  pt: ""
+  en: ""
+
+# ✏️ PREENCHER — preço da primeira consulta. Formato: "XX €" / "€XX".
+preco_primeira_consulta:
+  pt: ""
+  en: ""
+
+# ✏️ PREENCHER — métodos de pagamento, recibos e seguros.
+# Escreva uma resposta completa, com duas a quatro frases.
+pagamentos:
+  pt: ""
+  en: ""
+
+# ✏️ PREENCHER — política de cancelamento e de reagendamento.
+# Escreva uma resposta completa, com duas a quatro frases.
+cancelamento:
+  pt: ""
+  en: ""
+
+# ✏️ PREENCHER — é ou não necessária prescrição médica.
+# Escreva uma resposta completa, com duas a quatro frases.
+prescricao:
+  pt: ""
+  en: ""
+
+
+# ─── 4. DOMICÍLIO ───────────────────────────────────────────────────
+
+# ✏️ PREENCHER — material que leva ao domicílio. Escreva uma frase
+# completa, que começa por "Levo …" / "I bring …".
+material_domicilio:
+  pt: ""
+  en: ""
+
+# ✏️ PREENCHER — preço do domicílio e custo de deslocação.
+# Escreva uma resposta completa, com duas a quatro frases. Aparece na
+# página Domicílio e na pergunta "Tem custo de deslocação?".
+preco_domicilio:
+  pt: ""
+  en: ""
+
+
+# ─── 5. FORMAÇÃO ────────────────────────────────────────────────────
+# Linha do diploma no bloco "Formação e registo" (página Sobre Mim).
+# É o ÚNICO sítio do site onde a sigla D.O. aparece, sempre com a
+# entidade que atribuiu o título. Ajuste a designação para a que
+# consta exatamente no diploma. Se uma das duas partes ficar vazia,
+# a linha inteira fica oculta.
+diploma_do:
+  designacao:
+    pt: "Diploma D.O. em Osteopatia"
+    en: "Diploma (D.O.) in Osteopathy"
+  entidade:
+    pt: "Título atribuído pela Escuela de Osteopatía de Madrid"
+    en: "Awarded by the Escuela de Osteopatía de Madrid"
+
+
+# ─── 6. INFORMAÇÃO LEGAL (rodapé) ───────────────────────────────────
+
+# Opcional — número de registo na ERS (Entidade Reguladora da Saúde).
+# Escreva só o número.
+ers_registo: ""
+
+# Opcional — endereço do Livro de Reclamações Eletrónico.
+livro_reclamacoes_url: ""
+
+
+# ─── 7. ARTIGOS ─────────────────────────────────────────────────────
+# Número mínimo de artigos publicados em português para a secção
+# "Artigos" passar a aparecer no menu, no rodapé e no sitemap.
+# Abaixo deste número, a página existe mas fica oculta dos motores de
+# busca e sem ligações. Ver "Acrescentar um artigo" no README.md.
+artigos_minimo: 3
+
+
+# ─── 8. FOTOGRAFIAS: TEXTO ALTERNATIVO ──────────────────────────────
+# As fotografias ficam na pasta assets/img/ e têm de ter EXATAMENTE
+# estes nomes (retrato-hero.jpg, terapia-manual.jpg, …). Basta carregar
+# o ficheiro com o nome certo para a fotografia aparecer; enquanto não
+# existir, o site mostra um espaço neutro. Tamanhos recomendados e
+# instruções: ver "Substituir fotografias" no README.md.
+#
+# Aqui fica o texto alternativo de cada fotografia: uma descrição
+# curta e honesta do que se vê na imagem, lida por leitores de ecrã e
+# pelo Google. Atualize-o sempre que trocar a fotografia.
+fotografias:
+  # Retrato do topo da página inicial. Vertical, 1100 × 1400 px.
+  retrato-hero:
+    pt: "Retrato de Vasco Oliveira, fisioterapeuta"
+    en: "Portrait of Vasco Oliveira, physiotherapist"
+  # Retrato da página Sobre Mim. Vertical, 1100 × 1400 px.
+  # Enquanto não existir, é usado o retrato-hero.
+  retrato-sobre-mim:
+    pt: "Retrato de Vasco Oliveira, fisioterapeuta"
+    en: "Portrait of Vasco Oliveira, physiotherapist"
+  # Página inicial e Abordagem Clínica. Vertical, 1200 × 1500 px.
+  terapia-manual:
+    pt: "Vasco Oliveira a realizar terapia manual durante uma consulta de fisioterapia"
+    en: "Vasco Oliveira performing manual therapy during a physiotherapy appointment"
+  # Abordagem Clínica. Vertical, 1200 × 1500 px.
+  exercicio-terapeutico:
+    pt: "Vasco Oliveira a orientar um exercício terapêutico"
+    en: "Vasco Oliveira guiding a therapeutic exercise"
+  # Página inicial e Sobre Mim. Horizontal, 1600 × 1200 px.
+  avaliacao:
+    pt: "Vasco Oliveira a fazer a avaliação de um paciente em consulta"
+    en: "Vasco Oliveira assessing a patient during an appointment"
+  # Contactos. Vertical, 1200 × 1500 px.
+  pormenor-maos:
+    pt: "Pormenor das mãos de Vasco Oliveira durante o trabalho de fisioterapia"
+    en: "Close-up of Vasco Oliveira's hands during physiotherapy work"
+  # Página Domicílio. Horizontal, 1600 × 1200 px.
+  domicilio-1:
+    pt: "Vasco Oliveira numa sessão de fisioterapia ao domicílio"
+    en: "Vasco Oliveira during a home physiotherapy session"
+  # Página Domicílio. Horizontal, 1600 × 1200 px.
+  domicilio-2:
+    pt: "Vasco Oliveira a acompanhar um exercício numa sessão ao domicílio"
+    en: "Vasco Oliveira supervising an exercise during a home visit"
+
+
+# ─── 9. OPCIONAL: ESTATÍSTICAS DE VISITA ────────────────────────────
+# Identificador do Google Analytics 4, no formato "G-XXXXXXXXXX".
+# Enquanto estiver vazio, o site não usa cookies e não mostra o aviso
+# de cookies. Depois de preenchido, as estatísticas só são ativadas
+# com o consentimento de cada visitante.
+#
+# O widget de avaliações do Google não se cola aqui: tem um ficheiro
+# próprio, _includes/widget-avaliacoes.html.
+google_analytics_id: ""

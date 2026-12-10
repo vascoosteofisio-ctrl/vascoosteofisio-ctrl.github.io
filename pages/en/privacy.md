@@ -4,17 +4,12 @@ lang: en
 page_id: privacy
 permalink: /en/privacy-policy/
 ---
-{%- assign s = site.data.settings -%}
-{%- assign has_ga = false -%}
-{%- if s.google_analytics_id and s.google_analytics_id != "" -%}{%- assign has_ga = true -%}{%- endif -%}
-{%- assign has_widget = false -%}
-{%- if s.google_reviews_widget and s.google_reviews_widget != "" -%}{%- assign has_widget = true -%}{%- endif -%}
-{%- assign has_email = false -%}
-{%- if s.email and s.email != "" -%}{%- assign has_email = true -%}{%- endif %}
+{%- comment %} Os contactos e os serviços opcionais vêm de _data/configuracao.yml (ver _includes/vars.html). {% endcomment -%}
+{%- include vars.html %}
 
 # Privacy and cookie policy
 
-Last updated: November 2026
+Last updated: December 2026
 {: .prose__meta}
 
 This page explains which personal data is processed when you visit this website or contact me, for what purposes, and what rights you have under the General Data Protection Regulation (GDPR).
@@ -23,23 +18,25 @@ This page explains which personal data is processed when you visit this website 
 
 Vasco Oliveira, physiotherapist, Physiotherapy professional licence no. 2240 (Portugal).
 
-Contact: WhatsApp {{ s.whatsapp_display }}{% if has_email %} or [{{ s.email }}](mailto:{{ s.email }}){% endif %}.
+Contact: WhatsApp {{ s.whatsapp_visivel }}{% if has_email %} or [{{ s.email }}](mailto:{{ s.email }}){% endif %}.
 
 ## Data processed through this website
 
-This website has no forms, user accounts or restricted area.
+This website has no forms, user accounts or restricted area, and it does not collect clinical data.
 
 - **Technical access data.** The website is hosted on GitHub Pages, a service of GitHub, Inc. As with any web server, the hosting service may log the IP address and technical details of each request, for security and operational reasons.
-- **Contact via WhatsApp.** When you use a booking button, you leave this website and the conversation takes place on WhatsApp, a Meta service subject to its own terms and privacy policy. I receive your phone number, profile name and the content of your messages, which I use only to reply to your request and manage your booking.
+- **Contact via WhatsApp.** Bookings and requests for information, including those about home physiotherapy, are made via WhatsApp. When you use a booking button, you leave this website and the conversation takes place on WhatsApp, a Meta service subject to its own terms and privacy policy. I receive your phone number, profile name and the content of your messages, which I use only to reply to your request and manage your booking.
 {%- if has_email %}
 - **Contact by email.** If you write to me by email, I process your address and the content of your message only to reply and manage your booking.
 {%- endif %}
+
+- **Links to other websites.** The website links to Instagram and to the reviews on Google. When you follow them, you leave this website and the terms and privacy policies of those services apply.
 
 Fonts and all other files are served from this website itself, with no requests to third-party services.
 
 ## Health information
 
-Please do not send detailed clinical information by message. Health information is collected during appointments, in the course of providing care and under a duty of professional confidentiality, and not through this website.
+This website does not collect clinical information. Please do not send detailed clinical information by message: the area where you live, your availability and the reason for contacting me in general terms are enough. Health information is collected during appointments, in the course of providing care and under a duty of professional confidentiality, and not through this website.
 
 ## Purposes and legal basis
 

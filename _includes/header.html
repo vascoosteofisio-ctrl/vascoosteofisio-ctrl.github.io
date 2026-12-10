@@ -1,7 +1,9 @@
-{%- assign nav_ids = "home,about,areas,approach,contact" | split: "," -%}
-{%- assign switch_route = routes[page.page_id] | default: routes.home -%}
-{%- if page.page_id == "article" -%}{%- assign switch_route = routes.home -%}{%- endif -%}
-<header class="site-header" data-header>
+{%- assign nav_ids = "home,about,areas,home_visits,approach,faq,contact" | split: "," -%}
+{%- comment %} PT / EN switch: the same page in the other language, or that language's home page when there is none. {% endcomment -%}
+{%- assign switch_pt = routes.home.pt -%}
+{%- assign switch_en = routes.home.en -%}
+{%- if alt_pt != "" and alt_en != "" -%}{%- assign switch_pt = alt_pt -%}{%- assign switch_en = alt_en -%}{%- endif -%}
+<header class="site-header{% if articles_on %} site-header--long{% endif %}" data-header data-desktop-nav="(min-width: {{ nav_min }})">
   <div class="container site-header__inner">
     <a class="brand" href="{{ routes.home[lang] | relative_url }}">{{ t.identity.name }}</a>
 
@@ -10,8 +12,8 @@
         {%- for id in nav_ids %}
         <li><a href="{{ routes[id][lang] | relative_url }}"{% if page.page_id == id %} aria-current="page"{% endif %}>{{ t.nav[id] }}</a></li>
         {%- endfor %}
-        {%- comment %} The articles link appears by itself once at least one article is published in this language. {% endcomment %}
-        {%- if lang_articles.size > 0 %}
+        {%- comment %} "Artigos" appears by itself once the minimum number of articles is published (artigos_minimo). {% endcomment %}
+        {%- if lang_articles_on %}
         <li><a href="{{ routes.articles[lang] | relative_url }}"{% if page.page_id == "articles" or page.page_id == "article" %} aria-current="page"{% endif %}>{{ t.nav.articles }}</a></li>
         {%- endif %}
       </ul>
@@ -20,9 +22,9 @@
 
     <div class="site-header__actions">
       <div class="lang-switch" role="group" aria-label="{{ t.ui.language }}">
-        <a href="{{ switch_route.pt | relative_url }}" lang="pt-PT" hreflang="pt-PT"{% if lang == "pt" %} aria-current="true"{% endif %}><abbr title="Português">PT</abbr></a>
+        <a href="{{ switch_pt | relative_url }}" lang="pt-PT" hreflang="pt-PT"{% if lang == "pt" %} aria-current="true"{% endif %}><abbr title="Português">PT</abbr></a>
         <span aria-hidden="true">/</span>
-        <a href="{{ switch_route.en | relative_url }}" lang="en" hreflang="en"{% if lang == "en" %} aria-current="true"{% endif %}><abbr title="English">EN</abbr></a>
+        <a href="{{ switch_en | relative_url }}" lang="en" hreflang="en"{% if lang == "en" %} aria-current="true"{% endif %}><abbr title="English">EN</abbr></a>
       </div>
       <a class="btn btn--primary btn--sm header-cta" href="{{ wa_url }}" target="_blank" rel="noopener">{{ t.nav.cta }}</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>

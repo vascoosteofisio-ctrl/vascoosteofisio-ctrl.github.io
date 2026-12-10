@@ -1,0 +1,7 @@
+{%- comment %} A date written out in the page language: "15 de janeiro de 2026" / "15 January 2026". Param: d. {% endcomment -%}
+{%- assign date_month = include.d | date: "%-m" | minus: 1 -%}
+{%- if lang == "pt" -%}
+{{ include.d | date: "%-d" }} de {{ t.months[date_month] }} de {{ include.d | date: "%Y" }}
+{%- else -%}
+{{ include.d | date: "%-d" }} {{ t.months[date_month] }} {{ include.d | date: "%Y" }}
+{%- endif -%}

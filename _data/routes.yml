@@ -1,6 +1,7 @@
 # Endereços de cada página, por idioma. Têm de coincidir com o `permalink`
-# definido no ficheiro correspondente em pages/pt/ e pages/en/.
-# É a partir daqui que o site constrói o menu, o seletor PT / EN e as tags hreflang.
+# definido no ficheiro correspondente em pages/pt/ e pages/en/ (e em artigos/).
+# É a partir daqui que o site constrói o menu, o seletor PT / EN, as etiquetas
+# hreflang e o sitemap.
 
 home:
   pt: "/"
@@ -11,9 +12,15 @@ about:
 areas:
   pt: "/areas-de-intervencao/"
   en: "/en/areas-of-care/"
+home_visits:
+  pt: "/fisioterapia-ao-domicilio/"
+  en: "/en/home-physiotherapy/"
 approach:
   pt: "/abordagem-clinica/"
   en: "/en/clinical-approach/"
+faq:
+  pt: "/perguntas-frequentes/"
+  en: "/en/faq/"
 contact:
   pt: "/contactos/"
   en: "/en/contact/"

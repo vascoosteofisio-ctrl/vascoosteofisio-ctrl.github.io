@@ -5,6 +5,9 @@
 #  de uma linha terminada em ">-". Mantenha as aspas e os espaços no
 #  início de cada linha. O que altera aqui deve ser alterado também em
 #  en.yml, para as duas línguas dizerem o mesmo.
+#
+#  Contactos, morada, zonas, preços e restantes dados editáveis NÃO
+#  estão aqui: estão em _data/configuracao.yml.
 # ════════════════════════════════════════════════════════════════════
 
 meta:
@@ -19,28 +22,36 @@ identity:
   job_title: "Fisioterapeuta"
   license: "Cédula profissional de Fisioterapia n.º 2240"
 
-# Mensagem que aparece já escrita quando o visitante abre o WhatsApp.
+# Mensagens que aparecem já escritas quando o visitante abre o WhatsApp.
+# "home_message" é usada na página Domicílio e nas perguntas sobre domicílio.
 whatsapp:
   message: "Olá, gostaria de marcar uma consulta."
+  home_message: "Olá, gostaria de saber mais sobre fisioterapia ao domicílio."
 
 
 # ─── TÍTULO E DESCRIÇÃO PARA O GOOGLE (uma por página) ──────────────
 seo:
   home:
-    title: "Vasco Oliveira | Fisioterapia e Osteopatia em Fernão Ferro e Belém"
-    description: "Fisioterapeuta com formação em Osteopatia. Avaliação individual, terapia manual e exercício terapêutico em Fernão Ferro (Seixal) e em Belém (Lisboa)."
+    title: "Vasco Oliveira | Fisioterapia em Fernão Ferro e Aroeira"
+    description: "Fisioterapeuta com formação em Osteopatia. Consultório em Fernão Ferro e fisioterapia ao domicílio na Aroeira e Fonte da Telha. Marcação por WhatsApp."
   about:
-    title: "Sobre mim | Vasco Oliveira, fisioterapeuta em Fernão Ferro e Lisboa"
+    title: "Sobre mim | Vasco Oliveira, fisioterapeuta em Fernão Ferro"
     description: "Conheça o percurso de Vasco Oliveira: licenciatura em Fisioterapia, formação de cinco anos em Osteopatia e uma prática assente na avaliação individual."
   areas:
     title: "Áreas de intervenção: dor na coluna, ATM e cefaleias | Vasco Oliveira"
-    description: "Fisioterapia para dor cervical e dor lombar, lesões músculo-esqueléticas, tratamento da ATM, dor na mandíbula e bruxismo, cefaleias, tonturas e dor persistente."
+    description: "Fisioterapia para dor cervical e dor lombar, ciática, lesões desportivas, tratamento da ATM, dor na mandíbula e bruxismo, cefaleias e dor persistente."
+  home_visits:
+    title: "Fisioterapia ao domicílio na Aroeira e Fonte da Telha | Vasco Oliveira"
+    description: "Fisioterapia ao domicílio na Aroeira, Fonte da Telha, Charneca da Caparica, Fernão Ferro e Seixal. Avaliação e tratamento em sua casa. Marcação por WhatsApp."
   approach:
     title: "Abordagem clínica | Fisioterapia centrada na pessoa | Vasco Oliveira"
     description: "Como trabalho: escuta e avaliação, compreensão da condição, plano de intervenção e acompanhamento. Saiba o que esperar da primeira consulta de fisioterapia."
+  faq:
+    title: "Perguntas frequentes | Vasco Oliveira, fisioterapeuta em Fernão Ferro"
+    description: "Respostas às dúvidas mais comuns sobre marcação, consultas em Fernão Ferro, fisioterapia ao domicílio na Aroeira e Fonte da Telha e técnicas osteopáticas."
   contact:
-    title: "Contactos e marcação | Fisioterapia em Fernão Ferro e Belém"
-    description: "Marque a sua avaliação por WhatsApp. Consultas de fisioterapia em Fernão Ferro (Seixal) e em Belém (Lisboa)."
+    title: "Contactos e marcação | Fisioterapia em Fernão Ferro e Aroeira"
+    description: "Marque a sua avaliação por WhatsApp. Consultório em Fernão Ferro (Seixal) e fisioterapia ao domicílio na Aroeira, Fonte da Telha e zonas vizinhas."
   privacy:
     title: "Política de privacidade e cookies | Vasco Oliveira"
     description: "Como são tratados os dados pessoais neste site, que cookies podem ser utilizados e como exercer os seus direitos ao abrigo do RGPD."
@@ -57,8 +68,10 @@ nav:
   home: "Início"
   about: "Sobre Mim"
   areas: "Áreas de Intervenção"
+  home_visits: "Domicílio"
   approach: "Abordagem Clínica"
-  contact: "Contactos e Marcação"
+  faq: "Perguntas Frequentes"
+  contact: "Contactos"
   articles: "Artigos"
   cta: "Marcar consulta"
 
@@ -73,26 +86,33 @@ ui:
   whatsapp_fab: "Marcar consulta por WhatsApp"
   new_tab: "abre num novo separador"
   on_this_page: "Nesta página"
+  all_faqs: "Ver todas as perguntas frequentes"
+  and: "e"
 
-# Descrição de cada fotografia (lida por leitores de ecrã e pelo Google).
-# Ajuste quando carregar as fotografias definitivas.
-image_alt:
-  portrait: "Retrato de Vasco Oliveira, fisioterapeuta"
-  manual_therapy: "Vasco Oliveira a realizar terapia manual durante uma consulta de fisioterapia"
-  exercise: "Vasco Oliveira a orientar um exercício terapêutico"
-  assessment: "Vasco Oliveira a fazer a avaliação de um paciente em consulta"
-  detail: "Pormenor do trabalho de fisioterapia em consulta"
+# Nomes dos meses, usados nas datas dos artigos.
+months: ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+
+# Nomes dos dois serviços nos dados que o Google lê (não aparecem na página).
+schema:
+  service_clinic: "Fisioterapia no consultório"
+  service_home: "Fisioterapia ao domicílio"
+  license_name: "Cédula profissional de Fisioterapia"
 
 
-# ─── LOCAIS (página inicial, contactos e rodapé) ────────────────────
-locations:
-  title: "Onde pode encontrar-me"
-  note: "A morada exata é indicada no momento da marcação."
-  items:
-    - name: "Fernão Ferro"
-      zone: "Seixal"
-    - name: "Belém"
-      zone: "Lisboa"
+# ─── ONDE ATENDO (página inicial, contactos e rodapé) ───────────────
+# A morada, as zonas e a linha de Belém vêm de configuracao.yml.
+where:
+  title: "Onde atendo"
+  clinic:
+    label: "Consultório"
+    name: "Fernão Ferro"
+    zone: "Seixal"
+    note: "A morada exata é indicada no momento da marcação."
+  home:
+    label: "Domicílio"
+    fallback_name: "Em sua casa"
+    also: "Também em"
+    link: "Saber mais sobre o domicílio"
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -101,6 +121,8 @@ locations:
 home:
   hero:
     lead: "Avaliação individual, terapia manual e exercício para recuperar movimento e função."
+    location_clinic: "Consultório em Fernão Ferro"
+    location_home: "Domicílio na Aroeira e Fonte da Telha"
     text: "Procuro compreender a origem e os fatores que influenciam cada condição. Através da Fisioterapia, complementada por técnicas osteopáticas, ajudo cada pessoa a recuperar função, movimento e confiança no seu corpo."
     primary: "Marcar consulta"
     secondary: "Conhecer a abordagem"
@@ -108,7 +130,12 @@ home:
   problems:
     title: "Com que problema se identifica?"
     intro: "A dor e as limitações físicas têm causas diferentes em cada pessoa. A avaliação individual permite compreender cada situação e definir uma intervenção adequada."
-    # Os quatro cartões vêm da secção "areas" mais abaixo (card_title e card_text).
+    # Os seis cartões vêm da secção "areas" mais abaixo (card_title e card_text).
+
+  home_visits:
+    title: "Fisioterapia ao domicílio na Aroeira e Fonte da Telha"
+    text: "Avaliação e tratamento em sua casa, para quem tem dificuldade em deslocar-se ou prefere o conforto do seu espaço."
+    button: "Saber mais sobre o domicílio"
 
   approach:
     eyebrow: "A minha abordagem"
@@ -149,21 +176,26 @@ about:
     - "Sou Vasco Oliveira, fisioterapeuta com formação em Osteopatia. Concluí a licenciatura em Fisioterapia na Universidade Atlântica e aprofundei a minha formação com cinco anos de Osteopatia na Escuela de Osteopatía de Madrid."
     - "Tenho especial interesse na compreensão da dor e dos fatores que influenciam a função e o movimento. Uma boa intervenção começa numa avaliação cuidada, na escuta do paciente e na compreensão da sua história clínica."
     - "Na minha prática, integro terapia manual, técnicas osteopáticas, exercício terapêutico e educação, sempre ajustados às necessidades de cada pessoa."
+  # Bloco "Formação e registo". A linha do diploma (a única com a sigla
+  # D.O.) vem de configuracao.yml e aparece entre a segunda e a última.
   credentials:
     title: "Formação e registo"
-    items:
-      - label: "Licenciatura em Fisioterapia"
-        detail: "Universidade Atlântica"
-      - label: "Formação em Osteopatia, cinco anos"
-        detail: "Escuela de Osteopatía de Madrid (EOM)"
-      - label: "Fisioterapeuta"
-        detail: "Cédula profissional n.º 2240"
+    degree:
+      label: "Licenciatura em Fisioterapia"
+      detail: "Universidade Atlântica"
+    training:
+      label: "Formação em Osteopatia (cinco anos)"
+      detail: "Escuela de Osteopatía de Madrid (EOM)"
+    license:
+      label: "Fisioterapeuta"
+      detail: "Cédula profissional n.º 2240"
 
 
 # ════════════════════════════════════════════════════════════════════
 #  ÁREAS DE INTERVENÇÃO
-#  Cada área tem: o cartão da página inicial (card_title, card_text)
-#  e a secção completa da página Áreas de Intervenção.
+#  Nove áreas. As seis primeiras têm também o cartão da página inicial
+#  (card_title e card_text). "home_link: true" acrescenta à secção uma
+#  ligação para a página Domicílio.
 # ════════════════════════════════════════════════════════════════════
 areas:
   eyebrow: "Áreas de intervenção"
@@ -171,6 +203,7 @@ areas:
   intro: "A dor e as limitações físicas têm causas diferentes em cada pessoa. Nesta página descrevo as áreas em que trabalho com maior frequência, a forma como é feita a avaliação e o que pode fazer parte do plano de intervenção."
   note_title: "Nota"
   note: "A intervenção depende sempre da avaliação clínica. Perante sinais de alerta, deve procurar avaliação médica."
+  home_link: "Saber mais sobre o domicílio"
   labels:
     symptoms: "Sintomas e limitações associados"
     assessment: "Como é feita a avaliação"
@@ -180,47 +213,121 @@ areas:
 
   items:
     # ── 1 ──────────────────────────────────────────────────────────
-    - id: "musculo-esqueletica"
+    - id: "coluna-ciatica"
       highlight: false
-      card_title: "Dor na coluna e lesões músculo-esqueléticas"
-      card_text: "Dor cervical, dorsal e lombar, tendinopatias e lesões desportivas, com atenção ao retorno à atividade."
-      title: "Fisioterapia músculo-esquelética"
-      subtitle: "Dor na coluna, tendinopatias e lesões desportivas"
+      card_title: "Coluna e ciática"
+      card_text: "Dor cervical, dorsal e lombar, com ou sem dor irradiada para o braço ou para a perna."
+      title: "Coluna e ciática"
+      subtitle: "Dor cervical, dorsal e lombar, com ou sem dor irradiada"
       explanation: >-
-        A dor cervical, dorsal ou lombar, as tendinopatias e as lesões
-        associadas ao desporto ou ao trabalho estão entre os motivos mais
-        frequentes de procura de fisioterapia. Podem surgir de forma súbita ou
-        instalar-se aos poucos, e a sua evolução é influenciada por fatores
-        como a carga, o movimento, o descanso e o contexto de cada pessoa.
+        A dor cervical, dorsal ou lombar está entre os motivos mais
+        frequentes de procura de fisioterapia. Pode surgir de forma súbita ou
+        instalar-se aos poucos e, em alguns casos, é acompanhada de dor que
+        irradia para o braço ou para a perna, como acontece na ciática. A sua
+        evolução é influenciada por fatores como a carga, o movimento, o
+        descanso e o contexto de cada pessoa.
       symptoms:
         - "Dor ou rigidez no pescoço, nas costas ou na região lombar"
-        - "Dor que irradia para o braço ou para a perna"
-        - "Dor em tendões ou articulações durante ou depois do esforço"
-        - "Dificuldade em estar sentado, levantar pesos, dormir ou treinar"
-        - "Receio de voltar ao exercício ou ao desporto depois de uma lesão"
+        - "Dor que irradia para o braço ou para a perna, por vezes com formigueiro"
+        - "Dificuldade em estar sentado, levantar pesos, conduzir ou dormir"
+        - "Episódios de dor que se repetem ao longo do tempo"
       assessment: >-
         Começo por ouvir a sua história: como surgiu a queixa, como tem
         evoluído, o que a agrava e o que a alivia. Segue-se uma avaliação
-        física do movimento, da força, da mobilidade e da resposta ao esforço,
-        ajustada à sua situação. Se algum sinal indicar a necessidade de
-        avaliação médica ou de exames complementares, recomendo essa avaliação.
+        física do movimento, da força, da sensibilidade e da resposta ao
+        esforço, ajustada à sua situação. Se algum sinal indicar a necessidade
+        de avaliação médica ou de exames complementares, recomendo essa
+        avaliação.
       intervention:
-        - "Terapia manual e técnicas osteopáticas"
+        - "Terapia manual e, quando adequado, técnicas osteopáticas"
         - "Exercício terapêutico, com progressão gradual da carga"
         - "Trabalho de mobilidade e de controlo neuromuscular"
         - "Educação sobre a condição e gestão da atividade diária"
-        - "Planeamento do regresso ao trabalho, ao treino ou à competição"
       faq:
         - q: "Devo levar exames para a consulta?"
           a: "Se tiver exames ou relatórios médicos relacionados com a queixa, é útil trazê-los. Nem sempre são necessários exames antes de começar: se a avaliação indicar que podem ser úteis, recomendo que fale com o seu médico."
         - q: "Devo ficar em repouso enquanto tenho dor?"
           a: "Depende da situação. Em muitos casos, manter algum movimento, ajustado à tolerância, faz parte da recuperação. Noutros, é necessário reduzir temporariamente a carga. Na avaliação, defino consigo o que deve manter, adaptar ou evitar."
-        - q: "De quantas sessões vou precisar?"
-          a: "Não há um número igual para todos. Depende da condição, do tempo de evolução, dos seus objetivos e da forma como responde à intervenção. Depois da avaliação, explico o que é razoável esperar e vamos reavaliando ao longo do processo."
+        - q: "Quando devo procurar um médico com urgência?"
+          a: "Procure avaliação médica urgente se a dor na coluna for acompanhada de perda de força num braço ou numa perna, de dormência na zona genital ou entre as pernas, de alterações no controlo da urina ou das fezes, de febre, ou se surgir depois de uma queda ou de um traumatismo. Em caso de dúvida, a avaliação médica vem primeiro."
+
+    # ── 2 ──────────────────────────────────────────────────────────
+    - id: "ombro-anca-joelho-pe"
+      highlight: false
+      card_title: "Ombro, anca, joelho e pé"
+      card_text: "Dor articular e tendinopatias que limitam o movimento, o trabalho ou o exercício."
+      title: "Ombro, anca, joelho e pé"
+      subtitle: "Dor articular e tendinopatias"
+      explanation: >-
+        A dor no ombro, na anca, no joelho ou no pé pode ter origem na
+        articulação, nos tendões ou nos músculos à sua volta. As
+        tendinopatias, em que um tendão se torna doloroso e menos tolerante à
+        carga, são uma das causas mais comuns e surgem muitas vezes associadas
+        a mudanças na atividade, no trabalho ou no treino. A avaliação ajuda a
+        perceber que estruturas e que fatores estão envolvidos em cada caso.
+      symptoms:
+        - "Dor no ombro ao levantar o braço, ao vestir-se ou ao dormir sobre esse lado"
+        - "Dor na anca ou no joelho ao subir escadas, ao agachar ou ao levantar-se de uma cadeira"
+        - "Dor no calcanhar, no tendão de Aquiles ou na planta do pé ao andar ou ao correr"
+        - "Rigidez ao iniciar o movimento, depois de um período de repouso"
+        - "Dor em tendões durante ou depois do esforço"
+      assessment: >-
+        Depois de ouvir a história da queixa, avalio a mobilidade, a força e a
+        forma como a articulação responde à carga e ao movimento, comparando
+        com o lado oposto e com as atividades em que a dor aparece. Observo
+        também as regiões vizinhas, que muitas vezes influenciam o problema.
+        Se a avaliação sugerir a necessidade de exames ou de avaliação médica,
+        recomendo-a.
+      intervention:
+        - "Exercício terapêutico, com progressão gradual da carga"
+        - "Terapia manual e, quando adequado, técnicas osteopáticas"
+        - "Trabalho de mobilidade, força e controlo do movimento"
+        - "Ajuste das atividades e da carga no dia a dia, no trabalho ou no treino"
+        - "Educação sobre a condição e sobre o que esperar da recuperação"
+      faq:
+        - q: "O que é uma tendinopatia?"
+          a: "É uma alteração de um tendão que o torna doloroso e menos tolerante à carga, muitas vezes depois de um aumento de esforço a que o tendão não estava habituado. A recuperação passa habitualmente por ajustar a carga e por um programa de exercício progressivo, definido a partir da avaliação."
+        - q: "Devo parar a atividade que me provoca dor?"
+          a: "Nem sempre. Em muitos casos, é possível manter a atividade com ajustes na intensidade, no volume ou na forma de a realizar. Na avaliação, defino consigo o que deve manter, adaptar ou suspender durante algum tempo."
+
+    # ── 3 ──────────────────────────────────────────────────────────
+    - id: "lesoes-desportivas"
+      highlight: false
+      card_title: "Lesões desportivas e retorno à atividade"
+      card_text: "Recuperação depois de uma lesão e regresso gradual ao treino ou à competição."
+      title: "Lesões desportivas e retorno à atividade"
+      subtitle: "Recuperar da lesão e planear o regresso ao treino"
+      explanation: >-
+        Entorses, lesões musculares e lesões por sobrecarga fazem parte da
+        vida de quem pratica desporto, de forma recreativa ou em competição. A
+        recuperação não termina quando a dor desaparece: é preciso preparar o
+        corpo para as exigências da modalidade. O objetivo é um regresso
+        gradual e planeado ao treino e à competição.
+      symptoms:
+        - "Dor, inchaço ou limitação depois de uma entorse ou de uma lesão muscular"
+        - "Dor que aparece durante ou depois do treino e que se repete"
+        - "Perda de força, de mobilidade ou de confiança depois de uma paragem"
+        - "Dúvidas sobre quando e como voltar a treinar ou a competir"
+        - "Receio de voltar a lesionar-se"
+      assessment: >-
+        A avaliação inclui a história da lesão, a modalidade que pratica, o
+        volume de treino e os seus objetivos. No exame físico, avalio a
+        mobilidade, a força e a resposta à carga e, quando faz sentido, gestos
+        e movimentos próprios da modalidade. Com base nisso, definimos em que
+        fase da recuperação se encontra e quais são os passos seguintes.
+      intervention:
+        - "Exercício terapêutico, com progressão gradual até às exigências da modalidade"
+        - "Terapia manual, quando adequada"
+        - "Trabalho de força, mobilidade e controlo neuromuscular"
+        - "Gestão das cargas de treino durante a recuperação"
+        - "Planeamento do regresso ao treino e à competição, por etapas"
+      faq:
         - q: "Posso continuar a treinar?"
           a: "Sempre que possível, o objetivo é adaptar o treino em vez de o interromper. Ajustamos as cargas, os exercícios e o volume em função dos sintomas e planeamos um regresso progressivo à atividade."
+        - q: "Quando posso voltar a competir?"
+          a: "Depende da lesão, da modalidade e da forma como responde à recuperação. O regresso é decidido por etapas, com base em critérios como a dor, a força, a mobilidade e a tolerância aos gestos da modalidade, e não apenas no tempo decorrido."
 
-    # ── 2 ── (cartão com destaque visual na página inicial) ────────
+    # ── 4 ── (cartão com destaque visual na página inicial) ────────
     - id: "atm"
       highlight: true
       card_title: "ATM e dor orofacial"
@@ -258,10 +365,8 @@ areas:
           a: "Estalidos sem dor e sem limitação do movimento são comuns e, muitas vezes, não precisam de tratamento. Se forem acompanhados de dor, de bloqueio ou de dificuldade em abrir a boca, justifica-se uma avaliação."
         - q: "Qual é a relação entre a mandíbula e o pescoço?"
           a: "A mandíbula e a coluna cervical estão ligadas do ponto de vista muscular e neurológico, e é frequente as queixas surgirem em conjunto. Por isso, a avaliação da ATM inclui também a região cervical."
-        - q: "Já uso goteira. Faz sentido fazer fisioterapia?"
-          a: "Pode fazer. A goteira e a fisioterapia têm objetivos diferentes e podem complementar-se. A avaliação permite perceber se há fatores musculares, articulares ou de hábito em que valha a pena intervir."
 
-    # ── 3 ──────────────────────────────────────────────────────────
+    # ── 5 ──────────────────────────────────────────────────────────
     - id: "cefaleias-tonturas"
       highlight: false
       card_title: "Cefaleias e tonturas"
@@ -301,25 +406,27 @@ areas:
         - q: "Quando devo procurar um médico?"
           a: "Procure avaliação médica urgente perante uma dor de cabeça súbita e muito intensa, diferente do habitual, ou acompanhada de febre, alterações da visão ou da fala, perda de força, dormência, desmaio, ou que surja depois de um traumatismo. Em caso de dúvida, a avaliação médica vem primeiro."
 
-    # ── 4 ──────────────────────────────────────────────────────────
+    # ── 6 ──────────────────────────────────────────────────────────
     - id: "dor-persistente"
       highlight: false
-      card_title: "Dor persistente e recuperação funcional"
-      card_text: "Limitações nas atividades diárias, educação sobre dor e autogestão."
-      title: "Dor persistente e recuperação funcional"
+      card_title: "Dor persistente e osteoartrose"
+      card_text: "Dor que se prolonga no tempo e osteoartrose, com foco na função, na atividade e na autonomia."
+      title: "Dor persistente e osteoartrose"
       subtitle: "Recuperar capacidade nas atividades do dia a dia"
       explanation: >-
         Fala-se de dor persistente quando a dor se mantém para além do tempo
         habitual de recuperação, em geral mais de três meses. Nestas
         situações, a dor deixa de refletir apenas o estado de uma estrutura e
         passa a ser influenciada por vários fatores, como o sono, o stress, o
-        nível de atividade e as experiências anteriores. A intervenção
-        centra-se em recuperar função e em dar à pessoa ferramentas para gerir
-        a sua condição.
+        nível de atividade e as experiências anteriores. Algo semelhante
+        acontece muitas vezes na osteoartrose (artrose), em que a dor e a
+        rigidez de uma articulação nem sempre correspondem ao que os exames
+        mostram. A intervenção centra-se em recuperar função e em dar à pessoa
+        ferramentas para gerir a sua condição.
       symptoms:
         - "Dor que se mantém ou regressa há vários meses"
+        - "Dor e rigidez nas articulações, sobretudo ao iniciar o movimento"
         - "Dificuldade em tarefas do dia a dia, no trabalho ou no exercício"
-        - "Cansaço, sono pouco reparador ou menor tolerância ao esforço"
         - "Receio de que o movimento agrave a dor"
         - "Perda de confiança no corpo e redução progressiva da atividade"
       assessment: >-
@@ -338,14 +445,181 @@ areas:
           a: "A dor é real mesmo quando os exames não mostram alterações. Os exames mostram estruturas, mas a dor depende também da forma como o sistema nervoso processa a informação e de fatores como o sono, o stress e a atividade. Compreender isto faz parte do processo de recuperação."
         - q: "O movimento pode agravar a minha dor?"
           a: "Sentir algum desconforto ao retomar o movimento é comum e não significa, por si só, que haja lesão. O plano é construído de forma gradual, respeitando a sua tolerância, para que possa voltar a mover-se com confiança."
-        - q: "A dor vai desaparecer por completo?"
-          a: "Não é possível garantir. Em muitas pessoas a dor diminui; noutras, o ganho principal está em recuperar atividades, autonomia e qualidade de vida. Os objetivos são definidos consigo e revistos ao longo do acompanhamento."
-        - q: "O que significa autogestão?"
-          a: "Significa ter conhecimento e estratégias para lidar com a condição no dia a dia: saber dosear a atividade, reconhecer o que agrava e o que ajuda, e manter um plano de exercício adaptado. O objetivo é ganhar autonomia."
+        - q: "Tenho artrose. Posso fazer exercício?"
+          a: "Em geral, sim. O exercício adaptado é uma das componentes habitualmente recomendadas na osteoartrose, e é ajustado à sua tolerância e à articulação em causa. O plano é definido a partir da avaliação e revisto ao longo do acompanhamento."
+
+    # ── 7 ──────────────────────────────────────────────────────────
+    - id: "tronco-costelas-respiracao"
+      highlight: false
+      title: "Tronco, costelas e respiração"
+      subtitle: "Dor costal, rigidez torácica e desconforto associado à postura e ao padrão respiratório"
+      explanation: >-
+        A coluna torácica, as costelas e os músculos envolvidos na respiração,
+        como o diafragma, movem-se em conjunto a cada inspiração e em muitos
+        gestos do dia a dia. Dor nas costelas, rigidez na zona torácica ou
+        desconforto associado à postura e à forma de respirar podem limitar o
+        movimento do tronco. A intervenção dirige-se à mobilidade e à função
+        músculo-esquelética desta região.
+      symptoms:
+        - "Dor nas costelas ou entre as omoplatas, ao rodar o tronco ou ao respirar fundo"
+        - "Sensação de rigidez na zona torácica"
+        - "Desconforto depois de muito tempo na mesma posição, sentado ou de pé"
+        - "Sensação de que o tronco se move pouco ao respirar"
+      assessment: >-
+        Começo por perceber quando e como surgem os sintomas e se há sinais
+        que justifiquem avaliação médica antes de qualquer intervenção, uma
+        vez que a dor no peito pode ter causas que não são
+        músculo-esqueléticas. Segue-se a avaliação da mobilidade da coluna
+        torácica e das costelas, da postura, dos músculos do tronco e do
+        padrão respiratório.
+      intervention:
+        - "Terapia manual dirigida à coluna torácica, às costelas e aos tecidos associados"
+        - "Abordagem do diafragma e da mobilidade do tronco, integrada no raciocínio clínico"
+        - "Exercícios de mobilidade do tronco e de consciência do padrão respiratório"
+        - "Educação sobre postura, pausas e gestão da atividade"
+      faq:
+        - q: "A dor no peito pode ter outras causas?"
+          a: "Sim. A dor no peito e a falta de ar podem ter causas que não são do âmbito da fisioterapia e que devem ser avaliadas por um médico. Perante dor no peito intensa ou súbita, falta de ar, ou dor que se estende ao braço ou ao maxilar, procure avaliação médica urgente."
+        - q: "Porque é que avalia a respiração numa consulta de fisioterapia?"
+          a: "Porque as costelas, a coluna torácica e o diafragma se movem em conjunto quando respiramos. Observar o padrão respiratório ajuda a compreender a mobilidade do tronco e a escolher os exercícios e as técnicas mais adequados à sua situação."
+
+    # ── 8 ──────────────────────────────────────────────────────────
+    - id: "pos-operatorio"
+      highlight: false
+      home_link: true
+      title: "Pós-operatório ortopédico"
+      subtitle: "Prótese da anca ou do joelho, cirurgia do ligamento cruzado ou do ombro"
+      explanation: >-
+        Depois de uma cirurgia ortopédica, como a colocação de uma prótese da
+        anca ou do joelho, a reconstrução do ligamento cruzado ou uma cirurgia
+        ao ombro, a fisioterapia acompanha a recuperação do movimento, da
+        força e da autonomia. O plano respeita as indicações do cirurgião e os
+        tempos de cada fase. Nas primeiras semanas, quando as deslocações são
+        mais difíceis, o acompanhamento pode ser feito ao domicílio.
+      symptoms:
+        - "Dor, inchaço e rigidez depois da cirurgia"
+        - "Dificuldade em dobrar ou esticar a articulação operada"
+        - "Perda de força e de confiança ao andar, subir escadas ou usar o braço"
+        - "Dúvidas sobre o que pode e não pode fazer em cada fase"
+      assessment: >-
+        A avaliação parte do tipo de cirurgia, da data e das indicações que
+        recebeu do cirurgião, por isso é útil ter consigo o relatório da
+        cirurgia ou a nota de alta. Avalio a dor, o inchaço, a mobilidade, a
+        força e a forma como se desloca e realiza as tarefas do dia a dia, e
+        defino consigo os objetivos de cada fase.
+      intervention:
+        - "Exercício terapêutico progressivo, adaptado à fase da recuperação"
+        - "Trabalho de mobilidade da articulação operada"
+        - "Treino de marcha, de escadas e de transferências (sentar, levantar, deitar)"
+        - "Terapia manual, quando adequada e de acordo com as indicações do cirurgião"
+        - "Orientações para o dia a dia e articulação com a equipa médica, quando necessário"
+      faq:
+        - q: "Quando devo começar a fisioterapia depois da cirurgia?"
+          a: "O momento de início depende do tipo de cirurgia e das indicações do seu cirurgião. Siga essas indicações e, em caso de dúvida, confirme com a equipa que o operou."
+        - q: "Faz fisioterapia pós-operatória ao domicílio?"
+          a: "Sim. Quando a deslocação é difícil, a avaliação e as sessões podem ser feitas em sua casa, nas zonas abrangidas pelo domicílio."
+        - q: "O que devo ter comigo na primeira avaliação?"
+          a: "O relatório da cirurgia ou a nota de alta e as indicações que recebeu do cirurgião, se as tiver. Ajudam a adaptar o plano à fase de recuperação em que se encontra."
+
+    # ── 9 ──────────────────────────────────────────────────────────
+    - id: "equilibrio-quedas"
+      highlight: false
+      home_link: true
+      title: "Equilíbrio e prevenção de quedas"
+      subtitle: "Mais segurança nas deslocações e nas tarefas do dia a dia, principalmente ao domicílio"
+      explanation: >-
+        Com a idade, depois de um período de menor atividade ou de um
+        internamento, é comum perder força, equilíbrio e confiança ao andar. A
+        intervenção procura melhorar a segurança nas deslocações e nas tarefas
+        do dia a dia. É feita principalmente ao domicílio, o que permite
+        trabalhar no espaço onde a pessoa vive e ter em conta os obstáculos
+        reais da casa.
+      symptoms:
+        - "Sensação de insegurança ao andar, ao virar-se ou ao levantar-se"
+        - "Quedas recentes ou receio de cair"
+        - "Dificuldade em subir escadas, entrar na banheira ou levantar-se de uma cadeira"
+        - "Perda de força nas pernas e cansaço em trajetos curtos"
+        - "Redução das saídas e das atividades por medo de cair"
+      assessment: >-
+        Avalio a força, o equilíbrio, a marcha e a forma como a pessoa se
+        levanta, se senta e se desloca. Ao domicílio, observo também o espaço:
+        tapetes, degraus, iluminação e apoios. Se houver tonturas, desmaios ou
+        outros sinais que precisem de esclarecimento, recomendo avaliação
+        médica.
+      intervention:
+        - "Exercícios de força e de equilíbrio, adaptados à capacidade de cada pessoa"
+        - "Treino de marcha, de escadas e de transferências"
+        - "Sugestões práticas para tornar a casa mais segura"
+        - "Orientação a familiares e cuidadores"
+        - "Plano de exercício para manter entre sessões"
+      faq:
+        - q: "A intervenção pode ser feita em casa?"
+          a: "Sim, e é a forma mais habitual. Em casa, é possível treinar as situações reais do dia a dia, como levantar-se da cama, usar as escadas ou deslocar-se entre divisões."
+        - q: "Um familiar pode estar presente?"
+          a: "Sim. A presença de um familiar ou cuidador é bem-vinda e ajuda a dar continuidade aos exercícios e às orientações entre sessões."
+
+
+# ════════════════════════════════════════════════════════════════════
+#  DOMICÍLIO
+#  As zonas, o material e o preço vêm de configuracao.yml.
+# ════════════════════════════════════════════════════════════════════
+home_visits:
+  eyebrow: "Domicílio"
+  title: "Fisioterapia ao domicílio na Aroeira e Fonte da Telha"
+  subtitle: "Avaliação e tratamento em sua casa, na Aroeira, Fonte da Telha e zonas vizinhas."
+  intro: "Faço fisioterapia ao domicílio na Aroeira, Fonte da Telha e Charneca da Caparica (Almada), em Fernão Ferro e no Seixal, e atendo em consultório em Fernão Ferro. A intervenção é sempre precedida de avaliação e adaptada a cada pessoa."
+  button: "Pedir informações por WhatsApp"
+  who:
+    title: "Para quem faz sentido"
+    items:
+      - "Pessoas com mobilidade reduzida ou com dificuldade em sair de casa"
+      - "Quem está a recuperar de uma cirurgia ou de um internamento, quando clinicamente adequado"
+      - "Pessoas idosas"
+      - "Quem prefere o conforto de casa ou tem pouca disponibilidade para se deslocar"
+      - "Familiares que procuram apoio para alguém próximo"
+  modes:
+    title: "Duas modalidades"
+    intro: "A escolha é feita na avaliação, de acordo com a situação de cada pessoa."
+    items:
+      - title: "Fisioterapia"
+        text: "Avaliação, exercício terapêutico, terapia manual e orientações para o dia a dia, adaptados ao espaço e aos objetivos de cada pessoa."
+      - title: "Fisioterapia com técnicas osteopáticas"
+        text: "A mesma base de avaliação e exercício, complementada por técnicas osteopáticas quando são clinicamente adequadas."
+  steps:
+    title: "Como funciona"
+    items:
+      - title: "Contacto por WhatsApp"
+        text: "Envie-me uma mensagem com a zona onde vive e a sua disponibilidade. Não é necessário enviar informação clínica detalhada."
+      - title: "Avaliação em casa"
+        text: "Na primeira visita, ouço a história da queixa e faço a avaliação física, no espaço onde a pessoa vive."
+      - title: "Plano de intervenção"
+        text: "Explico o que encontrei e proponho um plano ajustado à situação, aos objetivos e às condições da casa."
+      - title: "Acompanhamento e reavaliação"
+        text: "Ao longo das sessões, reavalio a evolução e ajusto o plano sempre que necessário."
+  needs:
+    title: "O que preciso de ter em casa"
+    items:
+      - "Um espaço desimpedido e uma superfície estável onde a pessoa se possa sentar ou deitar"
+      - "Roupa confortável, que permita mover-se à vontade"
+    material_label: "Material que levo"
+  zones:
+    title: "Zonas abrangidas"
+    note: "Se não vir a sua zona, envie mensagem e verifico a disponibilidade."
+  price:
+    title: "Preço e deslocação"
+  faq:
+    title: "Perguntas frequentes sobre o domicílio"
+  photos:
+    title: "Fotografias de sessões ao domicílio"
+  cta:
+    title: "Fisioterapia em sua casa."
+    text: "Envie-me uma mensagem com a zona onde vive e a sua disponibilidade, e respondo às suas dúvidas sobre o domicílio."
+    button: "Enviar mensagem"
 
 
 # ════════════════════════════════════════════════════════════════════
 #  ABORDAGEM CLÍNICA
+#  A duração e o preço da primeira consulta vêm de configuracao.yml.
 # ════════════════════════════════════════════════════════════════════
 approach:
   eyebrow: "Abordagem clínica"
@@ -382,16 +656,112 @@ approach:
 
 
 # ════════════════════════════════════════════════════════════════════
-#  CONTACTOS E MARCAÇÃO
+#  PERGUNTAS FREQUENTES
+#
+#  Cada pergunta tem: id (a âncora no endereço), q (pergunta) e a
+#  (resposta). Nas respostas podem ser usados estes marcadores, que o
+#  site substitui pelos dados de configuracao.yml:
+#    %whatsapp%  número de WhatsApp        %zonas%     lista de zonas
+#    %belem%     linha de Belém            %material%  material levado
+#    %campo%     o campo indicado em "campo:"
+#  Uma pergunta com "campo:" só aparece quando esse campo de
+#  configuracao.yml está preenchido. Sem "a:", a resposta é o próprio
+#  campo. "whatsapp: home" põe no fim do bloco o botão com a mensagem
+#  de domicílio.
+# ════════════════════════════════════════════════════════════════════
+faq:
+  eyebrow: "Perguntas frequentes"
+  title: "Perguntas frequentes"
+  intro: "Respostas às dúvidas mais comuns sobre marcação, consultas, domicílio e técnicas osteopáticas. Se a sua pergunta não estiver aqui, envie-me uma mensagem por WhatsApp."
+  blocks:
+    # ── Bloco A ────────────────────────────────────────────────────
+    - id: "marcacao"
+      title: "Marcação e consultas"
+      items:
+        - id: "como-marcar"
+          q: "Como posso marcar uma consulta?"
+          a: "A marcação é feita por WhatsApp, através do número %whatsapp% ou de qualquer botão «Marcar consulta» deste site. Basta indicar a zona onde vive, a sua disponibilidade e o motivo da consulta em termos gerais. Não é necessário enviar informação clínica detalhada: esses detalhes são tratados na consulta."
+        - id: "onde-atende"
+          q: "Onde atende?"
+          a: "Atendo em consultório em Fernão Ferro (Seixal) e faço fisioterapia ao domicílio na Aroeira, na Fonte da Telha e em zonas vizinhas. %belem%"
+        - id: "primeira-consulta"
+          q: "Quanto dura a primeira consulta e o que devo levar?"
+          campo: "duracao_primeira_consulta"
+          inline: true
+          a: "A primeira consulta dura %campo%. Convém trazer roupa confortável e, se os tiver, exames e relatórios médicos relacionados com a queixa."
+        - id: "pagamentos"
+          q: "Que métodos de pagamento aceita? Passa recibo e trabalha com seguros?"
+          campo: "pagamentos"
+        - id: "cancelar-reagendar"
+          q: "Posso cancelar ou reagendar uma consulta?"
+          campo: "cancelamento"
+        - id: "prescricao-medica"
+          q: "Preciso de prescrição médica?"
+          campo: "prescricao"
+        - id: "ingles"
+          q: "Atende em inglês?"
+          a: "Sim. As consultas podem ser feitas em português ou em inglês, e pode contactar-me por WhatsApp em qualquer das duas línguas."
+
+    # ── Bloco B ────────────────────────────────────────────────────
+    - id: "domicilio"
+      title: "Domicílio"
+      whatsapp: "home"
+      items:
+        - id: "domicilio-aroeira-fonte-da-telha"
+          q: "Faz fisioterapia ao domicílio na Aroeira e na Fonte da Telha?"
+          a: "Sim. Faço avaliação e tratamento em casa na Aroeira e na Fonte da Telha, assim como em zonas vizinhas. A intervenção é sempre precedida de avaliação e adaptada a cada pessoa."
+        - id: "zonas"
+          q: "Que zonas abrange?"
+          a: "Faço domicílios nas seguintes zonas: %zonas%. Se não vir a sua zona, envie mensagem e verifico a disponibilidade."
+        - id: "para-quem"
+          q: "Para quem faz mais sentido?"
+          a: "Para pessoas com mobilidade reduzida, para quem está a recuperar de uma cirurgia ou de um internamento, quando clinicamente adequado, e para pessoas idosas. Também para quem prefere o conforto de casa ou tem pouca disponibilidade, e para familiares que procuram apoio para alguém próximo."
+        - id: "o-que-preciso-em-casa"
+          q: "O que preciso de ter em casa?"
+          a: "Um espaço desimpedido, uma superfície estável onde a pessoa se possa sentar ou deitar e roupa confortável. %material%"
+        - id: "custo-de-deslocacao"
+          q: "Tem custo de deslocação?"
+          campo: "preco_domicilio"
+
+    # ── Bloco C ────────────────────────────────────────────────────
+    - id: "fisioterapia"
+      title: "Fisioterapia e avaliação"
+      items:
+        - id: "avaliacao-inicial"
+          q: "Como é feita a avaliação inicial?"
+          a: "Começa com uma conversa sobre a sua história clínica, os sintomas, as limitações e os objetivos. Segue-se uma avaliação física adequada à sua situação. No final, explico o que encontrei, esclareço as suas dúvidas e proponho um plano."
+        - id: "numero-de-sessoes"
+          q: "Quantas sessões são necessárias?"
+          a: "Depende da situação, do tempo de evolução, dos seus objetivos e da forma como responde à intervenção. Depois da avaliação, explico o que é razoável esperar, e vamos reavaliando ao longo do acompanhamento."
+        - id: "desconforto"
+          q: "A intervenção é dolorosa?"
+          a: "Algumas técnicas e alguns exercícios podem causar algum desconforto, durante a sessão ou nas horas seguintes. A intensidade é sempre ajustada à tolerância de cada pessoa, e pode dizer-me a qualquer momento o que está a sentir."
+
+    # ── Bloco D ────────────────────────────────────────────────────
+    - id: "tecnicas-osteopaticas"
+      title: "Técnicas osteopáticas"
+      items:
+        - id: "o-que-sao-tecnicas-osteopaticas"
+          q: "O que são técnicas osteopáticas e como as integra?"
+          a: "São técnicas manuais que podem incluir abordagens articulares, miofasciais, cranianas e viscerais. Utilizo-as quando são clinicamente adequadas, como complemento da intervenção de fisioterapia e sempre integradas no raciocínio clínico que resulta da avaliação."
+        - id: "fisioterapia-e-osteopatia"
+          q: "Qual é a diferença entre fisioterapia e osteopatia?"
+          a: "São profissões distintas. Em Portugal, a osteopatia é uma profissão regulamentada própria. Sou fisioterapeuta, com cédula profissional de Fisioterapia n.º 2240, e tenho formação em Osteopatia: na minha prática, integro técnicas osteopáticas na intervenção de fisioterapia."
+  home_button: "Perguntar por WhatsApp"
+
+
+# ════════════════════════════════════════════════════════════════════
+#  CONTACTOS
 # ════════════════════════════════════════════════════════════════════
 contact:
   eyebrow: "Contactos e marcação"
   title: "Entre em contacto."
-  text: "Envie-me uma mensagem por WhatsApp e indico-lhe o local mais adequado para a sua situação."
+  text: "Envie-me uma mensagem por WhatsApp e indico-lhe o local ou a modalidade mais adequados para a sua situação."
   button: "Marcar por WhatsApp"
   whatsapp_label: "WhatsApp"
   email_label: "Em alternativa, por email:"
-  locations_title: "Locais de atendimento"
+  instagram_label: "Instagram"
+  locations_title: "Onde atendo"
   notice: "Por favor, não envie informação clínica detalhada por mensagem. Os detalhes serão tratados na consulta."
 
 
@@ -401,9 +771,13 @@ contact:
 footer:
   contacts_title: "Contactos"
   zones_title: "Zonas de atendimento"
+  clinic_label: "Consultório"
+  home_label: "Domicílio"
   pages_title: "Páginas"
   privacy: "Política de Privacidade"
+  privacy_other: "Privacy Policy (EN)"
   cookie_settings: "Preferências de cookies"
+  ers: "Registo ERS n.º"
   complaints_book: "Livro de Reclamações"
   rights: "Todos os direitos reservados."
 
@@ -421,6 +795,12 @@ articles:
   empty: "Ainda não há artigos publicados."
   read: "Ler artigo"
   back: "Todos os artigos"
+  author: "Vasco Oliveira, fisioterapeuta (cédula profissional de Fisioterapia n.º 2240)"
+  published: "Publicado em"
+  revised: "Revisto em"
+  topic: "Tema"
+  sources: "Fontes"
+  note: "Informação geral; não substitui avaliação individual."
 
 notfound:
   title: "Página não encontrada"

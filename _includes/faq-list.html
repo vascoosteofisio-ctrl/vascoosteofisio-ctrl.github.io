@@ -1,0 +1,15 @@
+{%- comment -%}
+  One block of frequently asked questions as an accordion. Each question keeps its
+  own id, so it can be linked to directly. Param: block (from `faq.blocks`).
+{%- endcomment -%}
+<div class="faq faq--page">
+  {%- for item in include.block.items %}
+  {%- include faq-answer.html item=item -%}
+  {%- if faq_text != "" %}
+  <details id="{{ item.id }}">
+    <summary>{{ item.q }}</summary>
+    <p class="faq__answer">{{ faq_text }}</p>
+  </details>
+  {%- endif %}
+  {%- endfor %}
+</div>

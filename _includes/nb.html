@@ -1,0 +1,9 @@
+{%- comment -%}
+  Prints a heading text with each hyphenated word ("pós-operatório", "follow-up")
+  kept in one piece, so a line never ends at the hyphen.
+{%- endcomment -%}
+{%- assign nb_words = include.text | split: " " -%}
+{%- for nb_word in nb_words -%}
+{%- if nb_word contains "-" -%}<span class="nb">{{ nb_word }}</span>{%- else -%}{{ nb_word }}{%- endif -%}
+{%- unless forloop.last %}{{ " " }}{% endunless -%}
+{%- endfor -%}

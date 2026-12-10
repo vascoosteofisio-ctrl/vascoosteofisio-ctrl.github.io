@@ -1,0 +1,121 @@
+---
+layout: default
+---
+{%- include vars.html -%}
+{%- comment %} Every WhatsApp link on this page carries the home-visit message (see vars.html). {% endcomment -%}
+{%- assign material = s.material_domicilio[lang] | default: "" | strip -%}
+{%- assign home_price = s.preco_domicilio[lang] | default: "" | strip -%}
+{%- include photo-find.html slot="domicilio-1" -%}{%- assign home_photo_1 = photo_file -%}
+{%- include photo-find.html slot="domicilio-2" -%}{%- assign home_photo_2 = photo_file -%}
+<section class="page-hero page-hero--wide">
+  <div class="container">
+    <p class="eyebrow">{{ t.home_visits.eyebrow }}</p>
+    <h1>{{ t.home_visits.title }}</h1>
+    <p class="page-hero__subtitle">{{ t.home_visits.subtitle }}</p>
+    <p class="page-hero__intro">{{ t.home_visits.intro }}</p>
+    <div class="btn-row">
+      <a class="btn btn--primary btn--lg" href="{{ wa_home_url }}" target="_blank" rel="noopener">{% include icon.html name="whatsapp" %}{{ t.home_visits.button }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container duo">
+    <div>
+      <h2 id="who-title">{{ t.home_visits.who.title }}</h2>
+      <ul class="ticks ticks--lg" role="list">
+        {%- for entry in t.home_visits.who.items %}
+        <li>{{ entry }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2 id="modes-title">{{ t.home_visits.modes.title }}</h2>
+      <p>{{ t.home_visits.modes.intro }}</p>
+      <ul class="modes" role="list">
+        {%- for mode in t.home_visits.modes.items %}
+        <li class="mode">
+          <h3>{{ mode.title }}</h3>
+          <p>{{ mode.text }}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="how-title">{{ t.home_visits.steps.title }}</h2>
+    </header>
+    <ol class="steps" role="list">
+      {%- for step in t.home_visits.steps.items %}
+      <li class="step">
+        <span class="step__num" aria-hidden="true">0{{ forloop.index }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container duo">
+    <div>
+      <h2 id="needs-title">{{ t.home_visits.needs.title }}</h2>
+      <ul class="ticks ticks--lg" role="list">
+        {%- for entry in t.home_visits.needs.items %}
+        <li>{{ entry }}</li>
+        {%- endfor %}
+      </ul>
+      {%- comment %} What he brings: shown only once `material_domicilio` is filled in. {% endcomment %}
+      {%- if material != "" %}
+      <p class="field-note"><strong>{{ t.home_visits.needs.material_label }}.</strong> {{ material }}</p>
+      {%- endif %}
+    </div>
+    <div>
+      <h2 id="zones-title">{{ t.home_visits.zones.title }}</h2>
+      {% include zones.html %}
+      <p class="zones-note">{{ t.home_visits.zones.note }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="home-faq-title">
+  <div class="container narrow">
+    {%- comment %} Fees and travel: shown only once `preco_domicilio` is filled in. {% endcomment %}
+    {%- if home_price != "" %}
+    <div class="price-block">
+      <h2 id="price-title">{{ t.home_visits.price.title }}</h2>
+      <p>{{ home_price }}</p>
+    </div>
+    {%- endif %}
+    <h2 id="home-faq-title">{{ t.home_visits.faq.title }}</h2>
+    {%- for block in t.faq.blocks %}
+    {%- if block.whatsapp == "home" %}
+    {% include faq-list.html block=block %}
+    {%- endif %}
+    {%- endfor %}
+    <a class="more-link" href="{{ routes.faq[lang] | relative_url }}">{{ t.ui.all_faqs }}{% include icon.html name="arrow" %}</a>
+  </div>
+</section>
+
+{%- comment %} Room for one or two photos (assets/img/domicilio-1 and domicilio-2). Nothing is shown until a file exists. {% endcomment %}
+{%- if home_photo_1 or home_photo_2 %}
+<section class="section section--flush-top" aria-label="{{ t.home_visits.photos.title }}">
+  <div class="container">
+    <div class="photo-pair{% if home_photo_1 and home_photo_2 %} photo-pair--two{% endif %}">
+      {%- if home_photo_1 %}
+      {% include photo.html slot="domicilio-1" shape="wide" %}
+      {%- endif %}
+      {%- if home_photo_2 %}
+      {% include photo.html slot="domicilio-2" shape="wide" %}
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{% include cta.html title=t.home_visits.cta.title text=t.home_visits.cta.text button=t.home_visits.cta.button url=wa_home_url %}

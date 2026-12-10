@@ -2,9 +2,10 @@
 layout: null
 permalink: /sitemap.xml
 ---
+{%- include vars.html -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-{%- assign page_ids = "home,about,areas,approach,contact,privacy" | split: "," -%}
+{%- assign page_ids = "home,about,areas,home_visits,approach,faq,contact,privacy" | split: "," -%}
 {%- assign langs = "pt,en" | split: "," -%}
 {%- for id in page_ids -%}
 {%- assign route = site.data.routes[id] -%}
@@ -17,18 +18,28 @@ permalink: /sitemap.xml
   </url>
 {%- endfor -%}
 {%- endfor -%}
-{%- comment %} Articles are listed only once something is published in that language. {% endcomment -%}
-{%- for code in langs -%}
-{%- assign docs = site.articles | where: "lang", code -%}
-{%- if docs.size > 0 %}
+{%- comment -%}
+  The articles index and the articles are listed only once the section is visible,
+  that is, once the number of published articles reaches `artigos_minimo`.
+{%- endcomment -%}
+{%- if articles_on %}
   <url>
-    <loc>{{ site.data.routes.articles[code] | absolute_url }}</loc>
+    <loc>{{ site.data.routes.articles.pt | absolute_url }}</loc>
   </url>
-{%- for doc in docs %}
+{%- for article in pt_articles %}
   <url>
-    <loc>{{ doc.url | absolute_url }}</loc>
+    <loc>{{ article.url | absolute_url }}</loc>
   </url>
 {%- endfor -%}
+{%- if articles_on_en %}
+  <url>
+    <loc>{{ site.data.routes.articles.en | absolute_url }}</loc>
+  </url>
 {%- endif -%}
-{%- endfor %}
+{%- for article in en_articles %}
+  <url>
+    <loc>{{ article.url | absolute_url }}</loc>
+  </url>
+{%- endfor -%}
+{%- endif %}
 </urlset>

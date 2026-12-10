@@ -1,3 +1,8 @@
+---
+# Este ficheiro passa pelo Jekyll só para uma coisa: a largura a partir da qual
+# o menu aparece numa linha (ver "Desktop navigation", mais abaixo).
+---
+{%- include vars.html -%}
 /* ==========================================================================
    Vasco Oliveira — Fisioterapia e Osteopatia
    Palette: ivory, cream, sand, muted sage, light brown, warm grey.
@@ -161,6 +166,12 @@ abbr[title] {
 
 .icon {
   flex: none;
+}
+
+/* A hyphenated word in a heading ("pós-operatório", "follow-up") stays in one
+   piece; it can still wrap inside itself if it is wider than the line. */
+.nb {
+  display: inline-block;
 }
 
 /* ---------- Layout ---------- */
@@ -489,7 +500,12 @@ abbr[title] {
   align-self: flex-start;
 }
 
-/* Without JavaScript the menu is simply shown under the header. */
+/* Without JavaScript the menu is simply shown under the header, which then
+   scrolls away with the page instead of staying fixed over the content. */
+.no-js .site-header {
+  position: static;
+}
+
 .no-js .nav-toggle {
   display: none;
 }
@@ -537,10 +553,16 @@ abbr[title] {
   }
 }
 
-@media (min-width: 80rem) {
+/* Desktop navigation. The width comes from _includes/vars.html: 80rem with the
+   seven menu entries, 86rem once "Artigos" is added. main.js reads the same value. */
+@media (min-width: {{ nav_min }}) {
   .nav-toggle,
   .site-nav__cta {
     display: none;
+  }
+
+  .no-js .site-header {
+    position: sticky;
   }
 
   .site-nav,
@@ -564,7 +586,7 @@ abbr[title] {
   .no-js .site-nav__list {
     flex-direction: row;
     flex-wrap: nowrap;
-    gap: clamp(1.25rem, 2vw, 2rem);
+    gap: 1.1rem;
   }
 
   .site-nav__list a,
@@ -573,7 +595,7 @@ abbr[title] {
     padding: 0.5rem 0;
     border: 0;
     font-family: var(--font-body);
-    font-size: 0.9375rem;
+    font-size: 0.9063rem;
     font-weight: 500;
     letter-spacing: 0;
     color: var(--text);
@@ -604,7 +626,20 @@ abbr[title] {
   }
 
   .site-header__inner {
-    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    gap: 1.4rem;
+  }
+
+  .site-header__actions {
+    gap: 1rem;
+  }
+
+  .header-cta {
+    white-space: nowrap;
+  }
+
+  /* With eight entries the header may be a little wider than the page column. */
+  .site-header--long .site-header__inner {
+    width: min(100% - 2 * var(--gutter), 82rem);
   }
 }
 
@@ -685,15 +720,61 @@ abbr[title] {
   opacity: 0.7;
 }
 
+.hero__designation {
+  margin: 0.9rem 0 0;
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
 .hero__lead {
   max-width: 34rem;
-  margin: clamp(1.75rem, 4vw, 2.5rem) 0 1.25rem;
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0 1.5rem;
   font-family: var(--font-display);
   font-size: clamp(1.375rem, 2.5vw, 1.875rem);
   line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--ink);
   text-wrap: balance;
+}
+
+.hero__location {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  max-width: 100%;
+  margin: 0 0 1.5rem;
+  padding: 0.8rem 1.15rem;
+  border-radius: var(--r-md);
+  background: var(--sage-tint);
+  font-size: 0.9688rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sage-ink);
+}
+
+.hero__location span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero__location-sep {
+  opacity: 0.55;
+}
+
+@media (max-width: 39.99rem) {
+  .hero__location {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero__location-sep {
+    display: none !important;
+  }
 }
 
 .hero__body {
@@ -836,6 +917,63 @@ abbr[title] {
   }
 }
 
+@media (min-width: 64rem) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card {
+    padding: clamp(1.75rem, 2.6vw, 2.5rem);
+  }
+
+  .card__num {
+    margin-bottom: 2.5rem;
+  }
+}
+
+/* ---------- Home: home-visits strip ---------- */
+
+.section--strip {
+  padding-top: 0;
+}
+
+.strip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: var(--r-lg);
+  background: var(--sage-tint);
+}
+
+.strip .eyebrow {
+  margin-bottom: 1rem;
+}
+
+.strip h2 {
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+}
+
+.strip__text p:last-child {
+  max-width: 38rem;
+  margin: 1rem 0 0;
+  color: var(--sage-ink);
+}
+
+.strip .btn {
+  flex: none;
+}
+
+@media (min-width: 60rem) {
+  .strip {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+}
+
 /* ---------- Text + photo ---------- */
 
 .split {
@@ -893,6 +1031,7 @@ abbr[title] {
 
 .elements__num {
   flex: none;
+  min-width: 1.75rem;
   font-family: var(--font-body);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -933,8 +1072,15 @@ abbr[title] {
 
 .location__name {
   margin: 0.85rem 0 1rem;
-  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
   letter-spacing: -0.02em;
+}
+
+.location__name span {
+  font-size: 0.6em;
+  letter-spacing: 0;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .location__note {
@@ -942,8 +1088,48 @@ abbr[title] {
   color: var(--muted);
 }
 
+.location__note--address {
+  color: var(--ink);
+}
+
+.location .more-link {
+  margin-top: 1rem;
+}
+
+.location__body {
+  flex: 1;
+}
+
 .location .btn {
   margin-top: 1.75rem;
+}
+
+.where-extra {
+  margin: 1.75rem 0 0;
+  color: var(--text);
+}
+
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.more-link:hover {
+  text-decoration: underline;
+}
+
+.more-link .icon--arrow {
+  transition: transform 0.25s;
+}
+
+.more-link:hover .icon--arrow {
+  transform: translateX(3px);
 }
 
 @media (min-width: 45rem) {
@@ -977,6 +1163,35 @@ abbr[title] {
 .reviews__widget p {
   max-width: 34rem;
   color: var(--muted);
+}
+
+.btn {
+  text-wrap: balance;
+}
+
+/* Narrow phones (360 px wide): slightly tighter buttons, so labels stay on one line. */
+@media (max-width: 23.99rem) {
+  .btn {
+    gap: 0.5rem;
+    padding-inline: 1.1rem;
+    font-size: 0.9375rem;
+  }
+
+  .btn--lg {
+    padding-inline: 1.2rem;
+  }
+}
+
+@media (max-width: 27.99rem) {
+  .reviews {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .reviews > .btn {
+    gap: 0.4rem;
+    padding: 0.8rem 1rem;
+    font-size: 0.9063rem;
+  }
 }
 
 @media (min-width: 50rem) {
@@ -1053,6 +1268,25 @@ abbr[title] {
   margin: clamp(1.5rem, 3vw, 2rem) 0 0;
   font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
   line-height: 1.6;
+}
+
+.page-hero--wide h1 {
+  max-width: 23ch;
+}
+
+.page-hero__subtitle {
+  max-width: 40rem;
+  margin: clamp(1.25rem, 2.5vw, 1.75rem) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--sage-deep);
+  text-wrap: balance;
+}
+
+.page-hero__subtitle + .page-hero__intro {
+  margin-top: 1.25rem;
 }
 
 .note {
@@ -1227,7 +1461,10 @@ abbr[title] {
   color: var(--sage-deep);
 }
 
-.area__intro .btn {
+.area__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 0.75rem;
 }
 
@@ -1363,6 +1600,7 @@ abbr[title] {
 
 .step__num {
   grid-row: span 2;
+  min-width: 1.3em;
   font-family: var(--font-display);
   font-size: clamp(2.25rem, 4vw, 3rem);
   line-height: 0.95;
@@ -1416,6 +1654,10 @@ abbr[title] {
   margin: 0;
 }
 
+.visit dd::first-letter {
+  text-transform: uppercase;
+}
+
 /* ---------- Contact ---------- */
 
 .contact {
@@ -1450,10 +1692,24 @@ abbr[title] {
   color: var(--sage-deep);
 }
 
-.contact__email {
-  margin: 1.5rem 0 0;
+.contact__alt {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
   font-size: 0.9688rem;
   color: var(--muted);
+}
+
+.contact__alt li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.contact__alt .icon {
+  color: var(--sage-deep);
 }
 
 .contact__media {
@@ -1469,6 +1725,172 @@ abbr[title] {
   .contact__media {
     width: min(100%, 24rem);
     justify-self: end;
+  }
+}
+
+/* ---------- Home visits page ---------- */
+
+.duo {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5.5rem);
+}
+
+.duo h2,
+.narrow h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
+@media (min-width: 56rem) {
+  .duo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.narrow {
+  max-width: 52rem;
+}
+
+.ticks--lg {
+  gap: 0.9rem;
+  font-size: 1.0938rem;
+}
+
+.modes {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mode {
+  padding: 1.5rem 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--white);
+}
+
+.mode h3 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.25rem, 1.9vw, 1.4rem);
+}
+
+.mode p {
+  margin: 0;
+}
+
+.field-note {
+  margin: 1.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zones li {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.zones li.is-top {
+  border-color: transparent;
+  background: var(--sage-deep);
+  font-weight: 600;
+  color: #fff;
+}
+
+.zones li span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.zones-note {
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+}
+
+.price-block {
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border-radius: var(--r-lg);
+  background: var(--cream);
+}
+
+.price-block h2 {
+  margin-bottom: 1rem;
+}
+
+.price-block p {
+  margin: 0;
+}
+
+.photo-pair {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 45rem) {
+  .photo-pair--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: none;
+  }
+}
+
+/* ---------- Frequently asked questions page ---------- */
+
+.faq-block {
+  padding-block: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+}
+
+.faq-block__grid {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.faq-block__head h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
+.faq--page summary {
+  padding: 1.25rem 0;
+  font-size: 1.0625rem;
+}
+
+.faq details:target > summary {
+  color: var(--sage-deep);
+}
+
+.faq-block__body .btn-row {
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 60rem) {
+  .faq-block__grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+
+  .faq-block__head {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    align-self: start;
   }
 }
 
@@ -1514,6 +1936,58 @@ abbr[title] {
 
 .prose__meta {
   font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.prose ul.prose__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.prose ul.prose__meta li {
+  margin: 0;
+}
+
+.prose__lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.sources {
+  margin-top: 3rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.sources a {
+  overflow-wrap: anywhere;
+}
+
+.prose .note {
+  margin-top: 2.5rem;
+}
+
+.article-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+.article-card__meta time {
   color: var(--muted);
 }
 
@@ -1626,6 +2100,27 @@ abbr[title] {
 
 .site-footer__muted {
   color: var(--muted);
+}
+
+.site-footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-footer__zones {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.site-footer__zones dt {
+  color: var(--muted);
+}
+
+.site-footer__zones dd {
+  margin: 0;
+  color: var(--ink);
 }
 
 .site-footer__bottom {

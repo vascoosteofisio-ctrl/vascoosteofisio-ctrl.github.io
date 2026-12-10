@@ -22,10 +22,15 @@ layout: default
   <div class="container area__grid">
     <div class="area__intro">
       <p class="area__num" aria-hidden="true">0{{ forloop.index }}</p>
-      <h2 class="area__title" id="{{ item.id }}-title">{{ item.title }}</h2>
-      <p class="area__subtitle">{{ item.subtitle }}</p>
+      <h2 class="area__title" id="{{ item.id }}-title">{% include nb.html text=item.title %}</h2>
+      <p class="area__subtitle">{% include nb.html text=item.subtitle %}</p>
       <p>{{ item.explanation }}</p>
-      <a class="btn btn--primary" href="{{ wa_url }}" target="_blank" rel="noopener">{% include icon.html name="whatsapp" %}{{ t.ui.whatsapp_cta }}</a>
+      <div class="area__actions">
+        <a class="btn btn--primary" href="{{ wa_url }}" target="_blank" rel="noopener">{% include icon.html name="whatsapp" %}{{ t.ui.whatsapp_cta }}</a>
+        {%- if item.home_link %}
+        <a class="btn btn--ghost" href="{{ routes.home_visits[lang] | relative_url }}">{{ t.areas.home_link }}{% include icon.html name="arrow" %}</a>
+        {%- endif %}
+      </div>
     </div>
 
     <div class="area__detail">
@@ -63,6 +68,7 @@ layout: default
           </details>
           {%- endfor %}
         </div>
+        <a class="more-link" href="{{ routes.faq[lang] | relative_url }}">{{ t.ui.all_faqs }}{% include icon.html name="arrow" %}</a>
       </div>
     </div>
   </div>

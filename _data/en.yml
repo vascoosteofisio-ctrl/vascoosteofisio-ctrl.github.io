@@ -3,8 +3,11 @@
 #
 #  Mesma estrutura de pt.yml. A versão inglesa deve dizer o mesmo que a
 #  portuguesa, sem acrescentar serviços nem qualificações.
-#  Usar sempre "physiotherapist with training in osteopathy" e
+#  Usar sempre "physiotherapist with training in Osteopathy" e
 #  "osteopathic techniques". Nunca usar a palavra "osteopath".
+#
+#  Contactos, morada, zonas, preços e restantes dados editáveis NÃO
+#  estão aqui: estão em _data/configuracao.yml.
 # ════════════════════════════════════════════════════════════════════
 
 meta:
@@ -19,28 +22,36 @@ identity:
   job_title: "Physiotherapist"
   license: "Physiotherapy professional licence no. 2240"
 
-# Mensagem que aparece já escrita quando o visitante abre o WhatsApp.
+# Mensagens que aparecem já escritas quando o visitante abre o WhatsApp.
+# "home_message" é usada na página Home Visits e nas perguntas sobre domicílio.
 whatsapp:
   message: "Hello, I would like to book an appointment."
+  home_message: "Hello, I would like to know more about home physiotherapy."
 
 
 # ─── TÍTULO E DESCRIÇÃO PARA O GOOGLE (uma por página) ──────────────
 seo:
   home:
-    title: "Vasco Oliveira | Physiotherapy in Seixal and Lisbon"
-    description: "Physiotherapist with training in osteopathy. Individual assessment, manual therapy and therapeutic exercise in Fernão Ferro (Seixal) and Belém (Lisbon)."
+    title: "Vasco Oliveira | Physiotherapy in Fernão Ferro and Aroeira"
+    description: "Physiotherapist with training in Osteopathy. Clinic in Fernão Ferro (Seixal) and home physiotherapy in Aroeira and Fonte da Telha. Booking via WhatsApp."
   about:
-    title: "About | Vasco Oliveira, physiotherapist in Seixal and Lisbon"
-    description: "Meet Vasco Oliveira: a degree in Physiotherapy, five years of training in osteopathy and a practice built on individual assessment."
+    title: "About | Vasco Oliveira, physiotherapist in Seixal"
+    description: "Meet Vasco Oliveira: a degree in Physiotherapy, five years of training in Osteopathy and a practice built on individual assessment."
   areas:
     title: "Areas of care: back and neck pain, TMJ pain, headaches | Vasco Oliveira"
-    description: "Physiotherapy for neck pain, low back pain and musculoskeletal injuries, TMJ and jaw pain, bruxism, headaches, dizziness and persistent pain."
+    description: "Physiotherapy for neck pain and low back pain, sciatica, sports injuries, TMJ and jaw pain, bruxism, headaches and persistent pain."
+  home_visits:
+    title: "Home physiotherapy in Aroeira and Fonte da Telha | Vasco Oliveira"
+    description: "Home physiotherapy in Aroeira, Fonte da Telha, Charneca da Caparica, Fernão Ferro and Seixal. Assessment and treatment in your own home. Booking via WhatsApp."
   approach:
     title: "Clinical approach | Person-centred physiotherapy | Vasco Oliveira"
     description: "How I work: listening and assessment, understanding the condition, a plan of care and follow-up. Find out what to expect at your first physiotherapy appointment."
+  faq:
+    title: "Frequently asked questions | Vasco Oliveira, physiotherapist in Seixal"
+    description: "Answers to common questions about booking, appointments in Fernão Ferro, home physiotherapy in Aroeira and Fonte da Telha, and osteopathic techniques."
   contact:
-    title: "Contact and booking | Physiotherapy in Seixal and Lisbon"
-    description: "Book your assessment via WhatsApp. Physiotherapy appointments in Fernão Ferro (Seixal) and Belém (Lisbon)."
+    title: "Contact and booking | Physiotherapy in Fernão Ferro and Aroeira"
+    description: "Book your assessment via WhatsApp. Clinic in Fernão Ferro (Seixal) and home physiotherapy in Aroeira, Fonte da Telha and nearby areas."
   privacy:
     title: "Privacy and cookie policy | Vasco Oliveira"
     description: "How personal data is handled on this website, which cookies may be used and how to exercise your rights under the GDPR."
@@ -57,8 +68,10 @@ nav:
   home: "Home"
   about: "About"
   areas: "Areas of Care"
+  home_visits: "Home Visits"
   approach: "Clinical Approach"
-  contact: "Contact & Booking"
+  faq: "FAQ"
+  contact: "Contact"
   articles: "Articles"
   cta: "Book an appointment"
 
@@ -73,25 +86,33 @@ ui:
   whatsapp_fab: "Book an appointment via WhatsApp"
   new_tab: "opens in a new tab"
   on_this_page: "On this page"
+  all_faqs: "See all frequently asked questions"
+  and: "and"
 
-# Descrição de cada fotografia (lida por leitores de ecrã e pelo Google).
-image_alt:
-  portrait: "Portrait of Vasco Oliveira, physiotherapist"
-  manual_therapy: "Vasco Oliveira performing manual therapy during a physiotherapy appointment"
-  exercise: "Vasco Oliveira guiding a therapeutic exercise"
-  assessment: "Vasco Oliveira assessing a patient during an appointment"
-  detail: "Close-up of physiotherapy work during an appointment"
+# Nomes dos meses, usados nas datas dos artigos.
+months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+# Nomes dos dois serviços nos dados que o Google lê (não aparecem na página).
+schema:
+  service_clinic: "Physiotherapy at the clinic"
+  service_home: "Home physiotherapy"
+  license_name: "Physiotherapy professional licence"
 
 
-# ─── LOCAIS (página inicial, contactos e rodapé) ────────────────────
-locations:
-  title: "Where to find me"
-  note: "The exact address is provided when you book."
-  items:
-    - name: "Fernão Ferro"
-      zone: "Seixal"
-    - name: "Belém"
-      zone: "Lisbon"
+# ─── ONDE ATENDO (página inicial, contactos e rodapé) ───────────────
+# A morada, as zonas e a linha de Belém vêm de configuracao.yml.
+where:
+  title: "Where I see patients"
+  clinic:
+    label: "Clinic"
+    name: "Fernão Ferro"
+    zone: "Seixal"
+    note: "The exact address is provided when you book."
+  home:
+    label: "Home visits"
+    fallback_name: "In your own home"
+    also: "Also in"
+    link: "More about home visits"
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -100,6 +121,8 @@ locations:
 home:
   hero:
     lead: "Individual assessment, manual therapy and exercise to restore movement and function."
+    location_clinic: "Clinic in Fernão Ferro"
+    location_home: "Home visits in Aroeira and Fonte da Telha"
     text: "I aim to understand where each condition comes from and the factors that influence it. Through physiotherapy, complemented by osteopathic techniques, I help each person regain function, movement and confidence in their body."
     primary: "Book an appointment"
     secondary: "See my approach"
@@ -107,6 +130,11 @@ home:
   problems:
     title: "Does any of this sound familiar?"
     intro: "Pain and physical limitations have different causes in each person. An individual assessment makes it possible to understand each situation and define an appropriate plan of care."
+
+  home_visits:
+    title: "Home physiotherapy in Aroeira and Fonte da Telha"
+    text: "Assessment and treatment in your own home, for those who find it hard to travel or prefer the comfort of their own space."
+    button: "More about home visits"
 
   approach:
     eyebrow: "My approach"
@@ -122,7 +150,7 @@ home:
   about:
     eyebrow: "About me"
     title: "Close follow-up, grounded in thorough assessment."
-    text: "I am a physiotherapist with training in osteopathy. My practice integrates physiotherapy with osteopathic techniques, adapting each intervention to the person and their goals."
+    text: "I am a physiotherapist with training in Osteopathy. My practice integrates physiotherapy with osteopathic techniques, adapting each intervention to the person and their goals."
     button: "More about me"
 
   reviews:
@@ -144,22 +172,27 @@ about:
   eyebrow: "About me"
   title: "Physiotherapy with an integrative view of the human body."
   paragraphs:
-    - "I am Vasco Oliveira, a physiotherapist with training in osteopathy. I completed my degree in Physiotherapy at Universidade Atlântica and went on to deepen my training with five years of Osteopathy at the Escuela de Osteopatía de Madrid."
+    - "I am Vasco Oliveira, a physiotherapist with training in Osteopathy. I completed my degree in Physiotherapy at Universidade Atlântica and went on to deepen my training with five years of Osteopathy at the Escuela de Osteopatía de Madrid."
     - "I have a particular interest in understanding pain and the factors that influence function and movement. Good care starts with a careful assessment, listening to the patient and understanding their clinical history."
     - "In my practice I bring together manual therapy, osteopathic techniques, therapeutic exercise and education, always adjusted to each person's needs."
+  # Bloco "Education and registration". A linha do diploma (a única com a
+  # sigla D.O.) vem de configuracao.yml.
   credentials:
     title: "Education and registration"
-    items:
-      - label: "Degree in Physiotherapy"
-        detail: "Universidade Atlântica"
-      - label: "Training in Osteopathy, five years"
-        detail: "Escuela de Osteopatía de Madrid (EOM)"
-      - label: "Physiotherapist"
-        detail: "Professional licence no. 2240"
+    degree:
+      label: "Degree in Physiotherapy"
+      detail: "Universidade Atlântica"
+    training:
+      label: "Training in Osteopathy (five years)"
+      detail: "Escuela de Osteopatía de Madrid (EOM)"
+    license:
+      label: "Physiotherapist"
+      detail: "Professional licence no. 2240"
 
 
 # ════════════════════════════════════════════════════════════════════
 #  ÁREAS DE INTERVENÇÃO
+#  Nove áreas, pela mesma ordem de pt.yml.
 # ════════════════════════════════════════════════════════════════════
 areas:
   eyebrow: "Areas of care"
@@ -167,6 +200,7 @@ areas:
   intro: "Pain and physical limitations have different causes in each person. On this page I describe the areas I work with most often, how the assessment is carried out and what a plan of care may include."
   note_title: "Please note"
   note: "Any intervention always depends on the clinical assessment. If you have warning signs, you should seek medical evaluation."
+  home_link: "More about home visits"
   labels:
     symptoms: "Associated symptoms and limitations"
     assessment: "How the assessment works"
@@ -176,47 +210,120 @@ areas:
 
   items:
     # ── 1 ──────────────────────────────────────────────────────────
-    - id: "musculoskeletal"
+    - id: "spine-sciatica"
       highlight: false
-      card_title: "Spinal pain and musculoskeletal injuries"
-      card_text: "Neck, mid-back and low back pain, tendinopathies and sports injuries, with a focus on returning to activity."
-      title: "Musculoskeletal physiotherapy"
-      subtitle: "Spinal pain, tendinopathies and sports injuries"
+      card_title: "Spine and sciatica"
+      card_text: "Neck, mid-back and low back pain, with or without pain radiating into the arm or leg."
+      title: "Spine and sciatica"
+      subtitle: "Neck, mid-back and low back pain, with or without radiating pain"
       explanation: >-
-        Neck, mid-back and low back pain, tendinopathies and injuries related
-        to sport or work are among the most common reasons people seek
-        physiotherapy. They can appear suddenly or build up gradually, and
-        how they progress is influenced by factors such as load, movement,
-        rest and each person's circumstances.
+        Neck, mid-back and low back pain are among the most common reasons
+        people seek physiotherapy. The pain can appear suddenly or build up
+        gradually and, in some cases, comes with pain that radiates into the
+        arm or leg, as happens with sciatica. How it progresses is influenced
+        by factors such as load, movement, rest and each person's
+        circumstances.
       symptoms:
         - "Pain or stiffness in the neck, back or lower back"
-        - "Pain that radiates into the arm or leg"
-        - "Tendon or joint pain during or after exertion"
-        - "Difficulty sitting, lifting, sleeping or training"
-        - "Fear of returning to exercise or sport after an injury"
+        - "Pain that radiates into the arm or leg, sometimes with tingling"
+        - "Difficulty sitting, lifting, driving or sleeping"
+        - "Episodes of pain that keep coming back over time"
       assessment: >-
         I start by listening to your story: how the problem began, how it has
         progressed, what makes it worse and what eases it. This is followed by
-        a physical assessment of movement, strength, mobility and response to
+        a physical assessment of movement, strength, sensation and response to
         load, adapted to your situation. If anything suggests the need for a
         medical evaluation or further tests, I will recommend it.
       intervention:
-        - "Manual therapy and osteopathic techniques"
+        - "Manual therapy and, where appropriate, osteopathic techniques"
         - "Therapeutic exercise, with gradual progression of load"
         - "Mobility and neuromuscular control work"
         - "Education about the condition and managing daily activity"
-        - "Planning the return to work, training or competition"
       faq:
         - q: "Should I bring test results to the appointment?"
           a: "If you have scans or medical reports related to the problem, it is helpful to bring them. Tests are not always needed before starting: if the assessment suggests they could be useful, I will recommend that you speak to your doctor."
         - q: "Should I rest while I am in pain?"
           a: "It depends on the situation. In many cases, keeping some movement going, within what you can tolerate, is part of recovery. In others, load needs to be reduced for a while. During the assessment we work out together what to keep, adapt or avoid."
-        - q: "How many sessions will I need?"
-          a: "There is no number that applies to everyone. It depends on the condition, how long you have had it, your goals and how you respond to the intervention. After the assessment I explain what is reasonable to expect, and we reassess along the way."
+        - q: "When should I see a doctor urgently?"
+          a: "Seek urgent medical attention if spinal pain comes with loss of strength in an arm or leg, numbness in the genital area or between the legs, changes in bladder or bowel control, or fever, or if it follows a fall or an injury. If in doubt, medical evaluation comes first."
+
+    # ── 2 ──────────────────────────────────────────────────────────
+    - id: "shoulder-hip-knee-foot"
+      highlight: false
+      card_title: "Shoulder, hip, knee and foot"
+      card_text: "Joint pain and tendinopathies that limit movement, work or exercise."
+      title: "Shoulder, hip, knee and foot"
+      subtitle: "Joint pain and tendinopathies"
+      explanation: >-
+        Pain in the shoulder, hip, knee or foot can come from the joint, the
+        tendons or the muscles around it. Tendinopathies, in which a tendon
+        becomes painful and less tolerant of load, are one of the most common
+        causes and often appear alongside changes in activity, work or
+        training. The assessment helps to establish which structures and
+        factors are involved in each case.
+      symptoms:
+        - "Shoulder pain when lifting the arm, getting dressed or sleeping on that side"
+        - "Hip or knee pain when climbing stairs, squatting or getting up from a chair"
+        - "Pain in the heel, the Achilles tendon or the sole of the foot when walking or running"
+        - "Stiffness when starting to move after a period of rest"
+        - "Tendon pain during or after exertion"
+      assessment: >-
+        After listening to the history of the problem, I assess mobility,
+        strength and how the joint responds to load and movement, comparing it
+        with the other side and with the activities in which the pain appears.
+        I also look at the neighbouring regions, which often influence the
+        problem. If the assessment suggests that tests or a medical evaluation
+        are needed, I will recommend them.
+      intervention:
+        - "Therapeutic exercise, with gradual progression of load"
+        - "Manual therapy and, where appropriate, osteopathic techniques"
+        - "Mobility, strength and movement control work"
+        - "Adjusting activities and load in daily life, at work or in training"
+        - "Education about the condition and what to expect from recovery"
+      faq:
+        - q: "What is a tendinopathy?"
+          a: "It is a change in a tendon that makes it painful and less tolerant of load, often after an increase in effort that the tendon was not used to. Recovery usually involves adjusting load and a progressive exercise programme, defined on the basis of the assessment."
+        - q: "Should I stop the activity that causes the pain?"
+          a: "Not always. In many cases the activity can continue with adjustments to its intensity, volume or the way it is done. During the assessment we work out together what to keep, adapt or pause for a while."
+
+    # ── 3 ──────────────────────────────────────────────────────────
+    - id: "sports-injuries"
+      highlight: false
+      card_title: "Sports injuries and return to activity"
+      card_text: "Recovery after an injury and a gradual return to training or competition."
+      title: "Sports injuries and return to activity"
+      subtitle: "Recovering from injury and planning the return to training"
+      explanation: >-
+        Sprains, muscle injuries and overuse injuries are part of life for
+        people who play sport, whether recreationally or in competition.
+        Recovery does not end when the pain goes away: the body needs to be
+        prepared for the demands of the sport. The aim is a gradual, planned
+        return to training and competition.
+      symptoms:
+        - "Pain, swelling or restriction after a sprain or a muscle injury"
+        - "Pain that appears during or after training and keeps recurring"
+        - "Loss of strength, mobility or confidence after time off"
+        - "Uncertainty about when and how to return to training or competition"
+        - "Fear of getting injured again"
+      assessment: >-
+        The assessment covers the history of the injury, the sport you play,
+        your training volume and your goals. In the physical examination I
+        assess mobility, strength and response to load and, where it makes
+        sense, movements specific to your sport. On that basis we establish
+        which stage of recovery you are at and what the next steps are.
+      intervention:
+        - "Therapeutic exercise, progressing gradually towards the demands of your sport"
+        - "Manual therapy, where appropriate"
+        - "Strength, mobility and neuromuscular control work"
+        - "Managing training load during recovery"
+        - "Planning the return to training and competition in stages"
+      faq:
         - q: "Can I keep training?"
           a: "Whenever possible, the aim is to adapt your training rather than stop it. We adjust loads, exercises and volume according to your symptoms and plan a gradual return to activity."
+        - q: "When can I return to competition?"
+          a: "It depends on the injury, the sport and how you respond to recovery. The return is decided in stages, based on criteria such as pain, strength, mobility and tolerance of sport-specific movements, and not only on the time that has passed."
 
-    # ── 2 ── (cartão com destaque visual na página inicial) ────────
+    # ── 4 ── (cartão com destaque visual na página inicial) ────────
     - id: "tmj"
       highlight: true
       card_title: "TMJ and orofacial pain"
@@ -253,10 +360,8 @@ areas:
           a: "Clicking without pain and without restricted movement is common and often needs no treatment. If it comes with pain, locking or difficulty opening the mouth, an assessment is worthwhile."
         - q: "How are the jaw and the neck related?"
           a: "The jaw and the cervical spine are linked through muscles and nerves, and problems in the two areas often appear together. That is why a TMJ assessment also includes the neck."
-        - q: "I already wear a splint. Is physiotherapy still worth considering?"
-          a: "It can be. A splint and physiotherapy have different aims and can complement each other. The assessment shows whether there are muscular, joint or habit-related factors worth working on."
 
-    # ── 3 ──────────────────────────────────────────────────────────
+    # ── 5 ──────────────────────────────────────────────────────────
     - id: "headaches-dizziness"
       highlight: false
       card_title: "Headaches and dizziness"
@@ -296,24 +401,26 @@ areas:
         - q: "When should I see a doctor?"
           a: "Seek urgent medical attention for a sudden, very severe headache that is different from usual, or one that comes with fever, changes in vision or speech, loss of strength, numbness or fainting, or that follows an injury. If in doubt, medical evaluation comes first."
 
-    # ── 4 ──────────────────────────────────────────────────────────
+    # ── 6 ──────────────────────────────────────────────────────────
     - id: "persistent-pain"
       highlight: false
-      card_title: "Persistent pain and functional recovery"
-      card_text: "Limitations in daily activities, pain education and self-management."
-      title: "Persistent pain and functional recovery"
+      card_title: "Persistent pain and osteoarthritis"
+      card_text: "Pain that continues over time and osteoarthritis, with a focus on function, activity and independence."
+      title: "Persistent pain and osteoarthritis"
       subtitle: "Regaining capacity in everyday activities"
       explanation: >-
         Pain is described as persistent when it continues beyond the usual
         recovery time, generally more than three months. In these situations,
         pain no longer reflects only the state of one structure and becomes
         influenced by several factors, such as sleep, stress, activity levels
-        and previous experiences. The intervention focuses on restoring
-        function and giving the person tools to manage their condition.
+        and previous experiences. Something similar often happens in
+        osteoarthritis, where the pain and stiffness in a joint do not always
+        match what scans show. The intervention focuses on restoring function
+        and giving the person tools to manage their condition.
       symptoms:
         - "Pain that has persisted or kept returning for several months"
+        - "Joint pain and stiffness, especially when starting to move"
         - "Difficulty with everyday tasks, work or exercise"
-        - "Fatigue, unrefreshing sleep or lower tolerance to effort"
         - "Fear that movement will make the pain worse"
         - "Loss of confidence in the body and a gradual reduction in activity"
       assessment: >-
@@ -332,14 +439,180 @@ areas:
           a: "Pain is real even when scans show no changes. Scans show structures, but pain also depends on how the nervous system processes information and on factors such as sleep, stress and activity. Understanding this is part of the recovery process."
         - q: "Can movement make my pain worse?"
           a: "Feeling some discomfort when you start moving again is common and does not, in itself, mean there is damage. The plan is built up gradually, within what you can tolerate, so that you can move with confidence again."
-        - q: "Will the pain go away completely?"
-          a: "That cannot be guaranteed. For many people the pain decreases; for others, the main gain is getting back activities, independence and quality of life. Goals are set together with you and reviewed throughout your care."
-        - q: "What does self-management mean?"
-          a: "It means having the knowledge and strategies to deal with your condition day to day: knowing how to pace activity, recognising what makes things worse and what helps, and keeping up an adapted exercise plan. The aim is greater independence."
+        - q: "I have osteoarthritis. Can I exercise?"
+          a: "In general, yes. Adapted exercise is one of the components usually recommended in osteoarthritis, and it is adjusted to what you can tolerate and to the joint involved. The plan is defined on the basis of the assessment and reviewed throughout your care."
+
+    # ── 7 ──────────────────────────────────────────────────────────
+    - id: "trunk-ribs-breathing"
+      highlight: false
+      title: "Trunk, ribs and breathing"
+      subtitle: "Rib pain, thoracic stiffness and discomfort associated with posture and breathing pattern"
+      explanation: >-
+        The thoracic spine, the ribs and the muscles involved in breathing,
+        such as the diaphragm, move together with every breath and in many
+        everyday movements. Rib pain, stiffness in the thoracic area or
+        discomfort associated with posture and the way you breathe can limit
+        the movement of the trunk. The intervention addresses the mobility and
+        musculoskeletal function of this region.
+      symptoms:
+        - "Pain in the ribs or between the shoulder blades when turning the trunk or breathing deeply"
+        - "A feeling of stiffness in the thoracic area"
+        - "Discomfort after a long time in the same position, sitting or standing"
+        - "A feeling that the trunk moves very little when breathing"
+      assessment: >-
+        I start by establishing when and how the symptoms appear and whether
+        there are signs that call for a medical evaluation before any
+        intervention, since chest pain can have causes that are not
+        musculoskeletal. This is followed by an assessment of the mobility of
+        the thoracic spine and ribs, posture, the trunk muscles and the
+        breathing pattern.
+      intervention:
+        - "Manual therapy for the thoracic spine, the ribs and associated tissues"
+        - "Work on the diaphragm and on trunk mobility, as part of the clinical reasoning"
+        - "Trunk mobility exercises and awareness of the breathing pattern"
+        - "Education about posture, breaks and activity management"
+      faq:
+        - q: "Can chest pain have other causes?"
+          a: "Yes. Chest pain and shortness of breath can have causes that fall outside the scope of physiotherapy and should be assessed by a doctor. If you have severe or sudden chest pain, shortness of breath, or pain that spreads to the arm or jaw, seek urgent medical attention."
+        - q: "Why do you assess breathing in a physiotherapy appointment?"
+          a: "Because the ribs, the thoracic spine and the diaphragm move together when we breathe. Observing the breathing pattern helps me understand how the trunk moves and choose the exercises and techniques best suited to your situation."
+
+    # ── 8 ──────────────────────────────────────────────────────────
+    - id: "post-operative"
+      highlight: false
+      home_link: true
+      title: "Post-operative orthopaedic care"
+      subtitle: "Hip or knee replacement, cruciate ligament or shoulder surgery"
+      explanation: >-
+        After orthopaedic surgery, such as a hip or knee replacement, cruciate
+        ligament reconstruction or shoulder surgery, physiotherapy supports
+        the recovery of movement, strength and independence. The plan follows
+        your surgeon's instructions and the timing of each stage. In the first
+        weeks, when travelling is harder, care can be provided at home.
+      symptoms:
+        - "Pain, swelling and stiffness after surgery"
+        - "Difficulty bending or straightening the operated joint"
+        - "Loss of strength and confidence when walking, climbing stairs or using the arm"
+        - "Uncertainty about what you can and cannot do at each stage"
+      assessment: >-
+        The assessment starts from the type of surgery, its date and the
+        instructions you were given by your surgeon, so it is helpful to have
+        the surgical report or discharge summary with you. I assess pain,
+        swelling, mobility, strength and how you move around and carry out
+        everyday tasks, and we set the goals for each stage together.
+      intervention:
+        - "Progressive therapeutic exercise, adapted to the stage of recovery"
+        - "Mobility work for the operated joint"
+        - "Walking, stair and transfer practice (sitting down, standing up, lying down)"
+        - "Manual therapy, where appropriate and in line with your surgeon's instructions"
+        - "Guidance for daily life and coordination with the medical team, when needed"
+      faq:
+        - q: "When should I start physiotherapy after surgery?"
+          a: "When to start depends on the type of surgery and on your surgeon's instructions. Follow those instructions and, if in doubt, check with the team that operated on you."
+        - q: "Do you provide post-operative physiotherapy at home?"
+          a: "Yes. When travelling is difficult, the assessment and the sessions can take place in your own home, within the areas covered by home visits."
+        - q: "What should I have with me at the first assessment?"
+          a: "The surgical report or discharge summary and the instructions you were given by your surgeon, if you have them. They help to adapt the plan to the stage of recovery you are at."
+
+    # ── 9 ──────────────────────────────────────────────────────────
+    - id: "balance-falls"
+      highlight: false
+      home_link: true
+      title: "Balance and falls prevention"
+      subtitle: "More safety when moving around and in everyday tasks, mainly through home visits"
+      explanation: >-
+        With age, after a period of reduced activity or after a hospital stay,
+        it is common to lose strength, balance and confidence when walking.
+        The intervention aims to improve safety when moving around and in
+        everyday tasks. It is mainly carried out at home, which makes it
+        possible to work in the space where the person lives and to take the
+        real obstacles of the house into account.
+      symptoms:
+        - "Feeling unsteady when walking, turning or standing up"
+        - "Recent falls or fear of falling"
+        - "Difficulty climbing stairs, getting into the bath or getting up from a chair"
+        - "Loss of leg strength and tiredness over short distances"
+        - "Going out less and doing less for fear of falling"
+      assessment: >-
+        I assess strength, balance, walking and the way the person stands up,
+        sits down and moves around. At home, I also look at the space: rugs,
+        steps, lighting and supports. If there is dizziness, fainting or any
+        other sign that needs to be clarified, I will recommend a medical
+        evaluation.
+      intervention:
+        - "Strength and balance exercises, adapted to each person's ability"
+        - "Walking, stair and transfer practice"
+        - "Practical suggestions to make the home safer"
+        - "Guidance for family members and carers"
+        - "An exercise plan to keep up between sessions"
+      faq:
+        - q: "Can the sessions take place at home?"
+          a: "Yes, and that is the most usual way. At home it is possible to practise real everyday situations, such as getting out of bed, using the stairs or moving between rooms."
+        - q: "Can a family member be present?"
+          a: "Yes. A family member or carer is welcome to be present, and it helps to keep the exercises and guidance going between sessions."
+
+
+# ════════════════════════════════════════════════════════════════════
+#  DOMICÍLIO
+#  As zonas, o material e o preço vêm de configuracao.yml.
+# ════════════════════════════════════════════════════════════════════
+home_visits:
+  eyebrow: "Home visits"
+  title: "Home physiotherapy in Aroeira and Fonte da Telha"
+  subtitle: "Assessment and treatment in your own home, in Aroeira, Fonte da Telha and nearby areas."
+  intro: "I provide home physiotherapy in Aroeira, Fonte da Telha and Charneca da Caparica (Almada), in Fernão Ferro and in Seixal, and I see patients at the clinic in Fernão Ferro. Any intervention is always preceded by an assessment and adapted to each person."
+  button: "Ask via WhatsApp"
+  who:
+    title: "Who it is for"
+    items:
+      - "People with reduced mobility or who find it hard to leave the house"
+      - "Those recovering from surgery or a hospital stay, when clinically appropriate"
+      - "Older people"
+      - "Those who prefer the comfort of home or have little time to travel"
+      - "Family members looking for support for someone close to them"
+  modes:
+    title: "Two options"
+    intro: "The choice is made at the assessment, according to each person's situation."
+    items:
+      - title: "Physiotherapy"
+        text: "Assessment, therapeutic exercise, manual therapy and guidance for daily life, adapted to the space and to each person's goals."
+      - title: "Physiotherapy with osteopathic techniques"
+        text: "The same foundation of assessment and exercise, complemented by osteopathic techniques when they are clinically appropriate."
+  steps:
+    title: "How it works"
+    items:
+      - title: "Contact via WhatsApp"
+        text: "Send me a message with the area where you live and your availability. There is no need to send detailed clinical information."
+      - title: "Assessment at home"
+        text: "On the first visit, I listen to the history of the problem and carry out the physical assessment, in the space where the person lives."
+      - title: "Plan of care"
+        text: "I explain what I have found and propose a plan adjusted to the situation, the goals and the conditions of the home."
+      - title: "Follow-up and reassessment"
+        text: "Over the sessions, I reassess progress and adjust the plan whenever necessary."
+  needs:
+    title: "What I need to have at home"
+    items:
+      - "A clear space and a stable surface where the person can sit or lie down"
+      - "Comfortable clothing that lets you move freely"
+    material_label: "What I bring"
+  zones:
+    title: "Areas covered"
+    note: "If you do not see your area, send me a message and I will check availability."
+  price:
+    title: "Fees and travel"
+  faq:
+    title: "Frequently asked questions about home visits"
+  photos:
+    title: "Photographs of home physiotherapy sessions"
+  cta:
+    title: "Physiotherapy in your own home."
+    text: "Send me a message with the area where you live and your availability, and I will answer your questions about home visits."
+    button: "Send a message"
 
 
 # ════════════════════════════════════════════════════════════════════
 #  ABORDAGEM CLÍNICA
+#  A duração e o preço da primeira consulta vêm de configuracao.yml.
 # ════════════════════════════════════════════════════════════════════
 approach:
   eyebrow: "Clinical approach"
@@ -376,16 +649,103 @@ approach:
 
 
 # ════════════════════════════════════════════════════════════════════
-#  CONTACTOS E MARCAÇÃO
+#  PERGUNTAS FREQUENTES
+#  Mesma estrutura e mesmos marcadores de pt.yml:
+#  %whatsapp%  %zonas%  %belem%  %material%  %campo%
+# ════════════════════════════════════════════════════════════════════
+faq:
+  eyebrow: "Frequently asked questions"
+  title: "Frequently asked questions"
+  intro: "Answers to the most common questions about booking, appointments, home visits and osteopathic techniques. If your question is not here, send me a message on WhatsApp."
+  blocks:
+    # ── Bloco A ────────────────────────────────────────────────────
+    - id: "booking"
+      title: "Booking and appointments"
+      items:
+        - id: "how-to-book"
+          q: "How can I book an appointment?"
+          a: "Booking is done via WhatsApp, on %whatsapp% or through any “Book an appointment” button on this website. Just let me know the area where you live, your availability and the reason for the appointment in general terms. There is no need to send detailed clinical information: those details are dealt with during the appointment."
+        - id: "where"
+          q: "Where do you see patients?"
+          a: "I see patients at the clinic in Fernão Ferro (Seixal) and provide home physiotherapy in Aroeira, Fonte da Telha and nearby areas. %belem%"
+        - id: "first-appointment"
+          q: "How long is the first appointment and what should I bring?"
+          campo: "duracao_primeira_consulta"
+          inline: true
+          a: "The first appointment lasts %campo%. It is a good idea to bring comfortable clothing and, if you have them, scans and medical reports related to the problem."
+        - id: "payment"
+          q: "Which payment methods do you accept? Do you issue receipts and work with insurers?"
+          campo: "pagamentos"
+        - id: "cancel-reschedule"
+          q: "Can I cancel or reschedule an appointment?"
+          campo: "cancelamento"
+        - id: "referral"
+          q: "Do I need a doctor's referral?"
+          campo: "prescricao"
+        - id: "english"
+          q: "Do you see patients in English?"
+          a: "Yes. Appointments can be held in Portuguese or in English, and you can message me on WhatsApp in either language."
+
+    # ── Bloco B ────────────────────────────────────────────────────
+    - id: "home-visits"
+      title: "Home visits"
+      whatsapp: "home"
+      items:
+        - id: "home-physiotherapy-aroeira-fonte-da-telha"
+          q: "Do you provide home physiotherapy in Aroeira and Fonte da Telha?"
+          a: "Yes. I provide assessment and treatment at home in Aroeira and Fonte da Telha, as well as in nearby areas. Any intervention is always preceded by an assessment and adapted to each person."
+        - id: "areas-covered"
+          q: "Which areas do you cover?"
+          a: "I provide home visits in the following areas: %zonas%. If you do not see your area, send me a message and I will check availability."
+        - id: "who-is-it-for"
+          q: "Who is it most suitable for?"
+          a: "For people with reduced mobility, for those recovering from surgery or a hospital stay, when clinically appropriate, and for older people. Also for those who prefer the comfort of home or have little time to travel, and for family members looking for support for someone close to them."
+        - id: "what-i-need-at-home"
+          q: "What do I need to have at home?"
+          a: "A clear space, a stable surface where the person can sit or lie down, and comfortable clothing. %material%"
+        - id: "travel-fee"
+          q: "Is there a travel fee?"
+          campo: "preco_domicilio"
+
+    # ── Bloco C ────────────────────────────────────────────────────
+    - id: "physiotherapy"
+      title: "Physiotherapy and assessment"
+      items:
+        - id: "initial-assessment"
+          q: "How does the initial assessment work?"
+          a: "It starts with a conversation about your clinical history, symptoms, limitations and goals. This is followed by a physical assessment suited to your situation. At the end I explain what I have found, answer your questions and propose a plan."
+        - id: "number-of-sessions"
+          q: "How many sessions are needed?"
+          a: "It depends on the situation, how long you have had it, your goals and how you respond to the intervention. After the assessment I explain what is reasonable to expect, and we reassess throughout your care."
+        - id: "discomfort"
+          q: "Is the intervention painful?"
+          a: "Some techniques and some exercises can cause a degree of discomfort, during the session or in the hours that follow. The intensity is always adjusted to what each person can tolerate, and you can tell me at any time what you are feeling."
+
+    # ── Bloco D ────────────────────────────────────────────────────
+    - id: "osteopathic-techniques"
+      title: "Osteopathic techniques"
+      items:
+        - id: "what-are-osteopathic-techniques"
+          q: "What are osteopathic techniques and how do you integrate them?"
+          a: "They are manual techniques that can include articular, myofascial, cranial and visceral approaches. I use them when they are clinically appropriate, as a complement to physiotherapy and always as part of the clinical reasoning that follows from the assessment."
+        - id: "physiotherapy-and-osteopathy"
+          q: "What is the difference between physiotherapy and osteopathy?"
+          a: "They are separate professions. In Portugal, osteopathy is a regulated profession in its own right. I am a physiotherapist, holding Physiotherapy professional licence no. 2240, with training in Osteopathy: in my practice, I integrate osteopathic techniques into physiotherapy care."
+  home_button: "Ask via WhatsApp"
+
+
+# ════════════════════════════════════════════════════════════════════
+#  CONTACTOS
 # ════════════════════════════════════════════════════════════════════
 contact:
   eyebrow: "Contact and booking"
   title: "Get in touch."
-  text: "Send me a message on WhatsApp and I will let you know which location is best suited to your situation."
+  text: "Send me a message on WhatsApp and I will let you know which location or option is best suited to your situation."
   button: "Book via WhatsApp"
   whatsapp_label: "WhatsApp"
   email_label: "Alternatively, by email:"
-  locations_title: "Locations"
+  instagram_label: "Instagram"
+  locations_title: "Where I see patients"
   notice: "Please do not send detailed clinical information by message. The details will be dealt with during your appointment."
 
 
@@ -395,9 +755,13 @@ contact:
 footer:
   contacts_title: "Contact"
   zones_title: "Areas served"
+  clinic_label: "Clinic"
+  home_label: "Home visits"
   pages_title: "Pages"
   privacy: "Privacy Policy"
+  privacy_other: "Política de Privacidade (PT)"
   cookie_settings: "Cookie preferences"
+  ers: "ERS registration no."
   complaints_book: "Complaints Book (Livro de Reclamações)"
   rights: "All rights reserved."
 
@@ -415,6 +779,12 @@ articles:
   empty: "No articles have been published yet."
   read: "Read article"
   back: "All articles"
+  author: "Vasco Oliveira, physiotherapist (Physiotherapy professional licence no. 2240)"
+  published: "Published on"
+  revised: "Reviewed on"
+  topic: "Topic"
+  sources: "Sources"
+  note: "General information; it does not replace an individual assessment."
 
 notfound:
   title: "Page not found"

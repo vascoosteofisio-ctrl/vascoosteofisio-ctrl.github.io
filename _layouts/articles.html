@@ -2,6 +2,7 @@
 layout: default
 ---
 {%- include vars.html -%}
+{%- comment %} The index builds itself from the published Markdown files in /artigos/ (or /artigos/en/). {% endcomment -%}
 <section class="page-hero">
   <div class="container">
     <h1>{{ t.articles.title }}</h1>
@@ -15,9 +16,13 @@ layout: default
     <ul class="article-list" role="list">
       {%- for article in lang_articles %}
       <li class="article-card">
-        <h2 class="article-card__title"><a href="{{ article.url | relative_url }}">{{ article.title }}</a></h2>
-        {%- if article.description %}
-        <p>{{ article.description }}</p>
+        <p class="article-card__meta">
+          {%- if article.tema %}<span>{{ article.tema }}</span>{% endif %}
+          {%- if article.data_publicacao %}<time datetime="{{ article.data_publicacao | date: '%Y-%m-%d' }}">{% include date.html d=article.data_publicacao %}</time>{% endif -%}
+        </p>
+        <h2 class="article-card__title"><a href="{{ article.url | relative_url }}">{{ article.titulo }}</a></h2>
+        {%- if article.resumo %}
+        <p>{{ article.resumo }}</p>
         {%- endif %}
         <span class="card__more" aria-hidden="true">{{ t.articles.read }}{% include icon.html name="arrow" %}</span>
       </li>

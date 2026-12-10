@@ -1,38 +1,40 @@
 # Configuração técnica do site (Jekyll, compilado automaticamente pelo GitHub Pages).
-# Os textos, contactos e fotografias NÃO estão aqui: ver a pasta _data/.
+# Os contactos, a morada, as zonas e os preços NÃO estão aqui: estão em
+# _data/configuracao.yml. Os textos estão em _data/pt.yml e _data/en.yml.
 
 title: "Vasco Oliveira — Fisioterapia e Osteopatia"
 lang: pt-PT
 timezone: Europe/Lisbon
 
-# `url` e `baseurl` ficam de propósito por definir: o GitHub Pages preenche-os
-# sozinho (endereço github.io agora, domínio próprio depois de configurado).
-# Se alguma vez for preciso forçar o endereço, descomentar e ajustar:
+# ─── ENDEREÇO BASE DO SITE ──────────────────────────────────────────
+# É este o único sítio onde o endereço base se define. O canonical, as
+# etiquetas de partilha, o hreflang e o sitemap derivam todos daqui.
+#
+# As duas linhas abaixo ficam de propósito comentadas: assim, o GitHub
+# Pages preenche o endereço sozinho, e ele acompanha automaticamente a
+# mudança de nome do repositório e a ligação de um domínio próprio.
+# Só é preciso descomentar e preencher se alguma vez for necessário
+# forçar um endereço diferente (sem barra no fim):
 # url: "https://www.exemplo.pt"
 # baseurl: ""
 
 markdown: kramdown
 permalink: pretty
 
-collections:
-  articles:
-    output: true
-
+# Artigos: cada ficheiro Markdown da pasta artigos/ é um artigo em
+# português; os da pasta artigos/en/ são artigos em inglês.
 defaults:
   - scope:
-      path: "_articles/pt"
+      path: "artigos"
     values:
       layout: article
-      lang: pt
       page_id: article
-      permalink: "/artigos/:name/"
+      idioma: pt
   - scope:
-      path: "_articles/en"
+      path: "artigos/en"
     values:
-      layout: article
-      lang: en
-      page_id: article
-      permalink: "/en/articles/:name/"
+      idioma: en
+      permalink: "/en/articles/:basename/"
 
 exclude:
   - README.md

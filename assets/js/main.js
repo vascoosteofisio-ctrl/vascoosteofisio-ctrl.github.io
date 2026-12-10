@@ -1,44 +1,73 @@
-/* Menu toggle, header state and cookie consent. No dependencies. */
+/* Menu toggle, question anchors, header state and cookie consent. No dependencies. */
 (function () {
   'use strict';
 
   var root = document.documentElement;
 
-  /* ---------- Mobile menu ---------- */
+  /* ---------- Mobile menu ----------
+     While the panel is open, the page behind it is made inert, so the keyboard
+     and screen readers stay inside the header and the menu. */
+
+  var header = document.querySelector('[data-header]');
+  // Same width as the desktop navigation breakpoint in main.css (set in vars.html).
+  var DESKTOP = (header && header.getAttribute('data-desktop-nav')) || '(min-width: 80rem)';
 
   var toggle = document.querySelector('[data-nav-toggle]');
   var menu = document.getElementById('menu');
+  var behind = document.querySelectorAll('.skip-link, main, .site-footer, .wa-fab');
 
-  function setMenu(open) {
+  function setMenu(open, moveFocus) {
     root.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    Array.prototype.forEach.call(behind, function (element) {
+      element.inert = open;
+    });
+    if (!moveFocus) return;
+    if (open) {
+      var first = menu.querySelector('a');
+      if (first) first.focus();
+    } else {
+      toggle.focus();
+    }
   }
 
   if (toggle && menu) {
-    toggle.addEventListener('click', function () {
-      setMenu(!root.classList.contains('menu-open'));
+    toggle.addEventListener('click', function (event) {
+      var open = !root.classList.contains('menu-open');
+      // event.detail is 0 when the button is activated from the keyboard.
+      setMenu(open, open && event.detail === 0);
     });
 
     menu.addEventListener('click', function (event) {
-      if (event.target.closest('a')) setMenu(false);
+      if (event.target.closest('a')) setMenu(false, false);
     });
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && root.classList.contains('menu-open')) {
-        setMenu(false);
-        toggle.focus();
+        setMenu(false, true);
       }
     });
 
-    // The panel only exists below the desktop breakpoint (80rem in main.css).
-    window.matchMedia('(min-width: 80rem)').addEventListener('change', function (query) {
-      if (query.matches) setMenu(false);
+    // The panel only exists below the desktop breakpoint.
+    window.matchMedia(DESKTOP).addEventListener('change', function (query) {
+      if (query.matches) setMenu(false, false);
     });
   }
 
-  /* ---------- Header hairline once the page is scrolled ---------- */
+  /* ---------- Frequently asked questions ----------
+     A link to one question (…/#its-id) opens that answer. */
 
-  var header = document.querySelector('[data-header]');
+  function openTargetQuestion() {
+    var id = window.location.hash.slice(1);
+    if (!id) return;
+    var target = document.getElementById(decodeURIComponent(id));
+    if (target && target.tagName === 'DETAILS') target.open = true;
+  }
+
+  openTargetQuestion();
+  window.addEventListener('hashchange', openTargetQuestion);
+
+  /* ---------- Header hairline once the page is scrolled ---------- */
 
   function onScroll() {
     header.classList.toggle('is-scrolled', window.scrollY > 8);

@@ -4,17 +4,12 @@ lang: pt
 page_id: privacy
 permalink: /politica-de-privacidade/
 ---
-{%- assign s = site.data.settings -%}
-{%- assign has_ga = false -%}
-{%- if s.google_analytics_id and s.google_analytics_id != "" -%}{%- assign has_ga = true -%}{%- endif -%}
-{%- assign has_widget = false -%}
-{%- if s.google_reviews_widget and s.google_reviews_widget != "" -%}{%- assign has_widget = true -%}{%- endif -%}
-{%- assign has_email = false -%}
-{%- if s.email and s.email != "" -%}{%- assign has_email = true -%}{%- endif %}
+{%- comment %} Os contactos e os serviços opcionais vêm de _data/configuracao.yml (ver _includes/vars.html). {% endcomment -%}
+{%- include vars.html %}
 
 # Política de privacidade e cookies
 
-Última atualização: novembro de 2026
+Última atualização: dezembro de 2026
 {: .prose__meta}
 
 Esta página explica que dados pessoais são tratados quando visita este site ou me contacta, para que fins, e que direitos tem ao abrigo do Regulamento Geral sobre a Proteção de Dados (RGPD).
@@ -23,23 +18,25 @@ Esta página explica que dados pessoais são tratados quando visita este site ou
 
 Vasco Oliveira, fisioterapeuta, cédula profissional de Fisioterapia n.º 2240.
 
-Contacto: WhatsApp {{ s.whatsapp_display }}{% if has_email %} ou [{{ s.email }}](mailto:{{ s.email }}){% endif %}.
+Contacto: WhatsApp {{ s.whatsapp_visivel }}{% if has_email %} ou [{{ s.email }}](mailto:{{ s.email }}){% endif %}.
 
 ## Dados tratados através deste site
 
-Este site não tem formulários, registo de utilizadores nem área reservada.
+Este site não tem formulários, registo de utilizadores nem área reservada, e não recolhe dados clínicos.
 
 - **Dados técnicos de acesso.** O site está alojado no GitHub Pages, um serviço da GitHub, Inc. Como acontece com qualquer servidor web, o alojamento pode registar o endereço IP e dados técnicos de cada pedido, por razões de segurança e de funcionamento do serviço.
-- **Contacto por WhatsApp.** Ao usar um botão de marcação, sai deste site e a conversa decorre no WhatsApp, um serviço da Meta sujeito aos seus próprios termos e política de privacidade. Recebo o seu número de telefone, o nome de perfil e o conteúdo das mensagens, que utilizo apenas para responder ao seu pedido e gerir a marcação.
+- **Contacto por WhatsApp.** A marcação de consultas e os pedidos de informação, incluindo os de fisioterapia ao domicílio, são feitos por WhatsApp. Ao usar um botão de marcação, sai deste site e a conversa decorre no WhatsApp, um serviço da Meta sujeito aos seus próprios termos e política de privacidade. Recebo o seu número de telefone, o nome de perfil e o conteúdo das mensagens, que utilizo apenas para responder ao seu pedido e gerir a marcação.
 {%- if has_email %}
 - **Contacto por email.** Se me escrever por email, trato o seu endereço e o conteúdo da mensagem apenas para lhe responder e gerir a marcação.
 {%- endif %}
+
+- **Ligações para outros sites.** O site tem ligações para o Instagram e para as avaliações no Google. Ao segui-las, sai deste site e passam a aplicar-se os termos e as políticas de privacidade desses serviços.
 
 Os tipos de letra e os restantes ficheiros do site são servidos a partir do próprio site, sem pedidos a serviços de terceiros.
 
 ## Informação de saúde
 
-Por favor, não envie informação clínica detalhada por mensagem. A informação de saúde é recolhida em consulta, no âmbito da prestação de cuidados e sob dever de sigilo profissional, e não através deste site.
+Este site não recolhe informação clínica. Por favor, não envie informação clínica detalhada por mensagem: basta indicar a zona, a disponibilidade e o motivo do contacto em termos gerais. A informação de saúde é recolhida em consulta, no âmbito da prestação de cuidados e sob dever de sigilo profissional, e não através deste site.
 
 ## Finalidades e fundamento jurídico
 

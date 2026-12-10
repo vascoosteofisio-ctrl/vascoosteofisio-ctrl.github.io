@@ -1,0 +1,40 @@
+---
+layout: default
+---
+{%- include vars.html -%}
+<section class="page-hero">
+  <div class="container">
+    <h1>{{ t.faq.title }}</h1>
+    <p class="page-hero__intro">{{ t.faq.intro }}</p>
+    <nav class="jump" aria-label="{{ t.ui.on_this_page }}">
+      <ul role="list">
+        {%- for block in t.faq.blocks %}
+        <li><a href="#{{ block.id }}"><span aria-hidden="true">0{{ forloop.index }}</span>{{ block.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+{%- for block in t.faq.blocks %}
+<section class="faq-block" id="{{ block.id }}" aria-labelledby="{{ block.id }}-title">
+  <div class="container faq-block__grid">
+    <div class="faq-block__head">
+      <p class="area__num" aria-hidden="true">0{{ forloop.index }}</p>
+      <h2 id="{{ block.id }}-title">{% include nb.html text=block.title %}</h2>
+    </div>
+    <div class="faq-block__body">
+      {% include faq-list.html block=block %}
+      {%- comment %} Questions about home visits open WhatsApp with the home-visit message. {% endcomment %}
+      {%- if block.whatsapp == "home" %}
+      <div class="btn-row">
+        <a class="btn btn--ghost" href="{{ wa_home_url }}" target="_blank" rel="noopener">{% include icon.html name="whatsapp" %}{{ t.faq.home_button }}</a>
+        <a class="btn btn--ghost" href="{{ routes.home_visits[lang] | relative_url }}">{{ t.where.home.link }}{% include icon.html name="arrow" %}</a>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endfor %}
+
+{% include cta.html %}

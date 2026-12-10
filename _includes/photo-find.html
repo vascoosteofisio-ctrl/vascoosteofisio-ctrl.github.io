@@ -1,0 +1,10 @@
+{%- comment -%}
+  Looks for assets/img/<slot>.<any extension>. Sets `photo_file` (or nil).
+{%- endcomment -%}
+{%- assign photo_file = nil -%}
+{%- for static_file in site.static_files -%}
+  {%- if static_file.basename == include.slot -%}
+    {%- assign photo_dir = static_file.path | slice: 0, 12 -%}
+    {%- if photo_dir == "/assets/img/" -%}{%- assign photo_file = static_file -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}

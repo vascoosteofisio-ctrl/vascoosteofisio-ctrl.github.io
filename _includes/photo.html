@@ -1,12 +1,26 @@
 {%- comment -%}
-  One photo slot. Shows the file named in _data/settings.yml (images.<slot>),
-  or a neutral placeholder while that field is empty.
-  Params: slot (required), shape (arch | tall | wide | square), eager (true for above-the-fold).
+  One fixed photo slot. Shows assets/img/<slot>.jpg (or .png / .webp) when that file
+  exists, or a neutral placeholder shape when it does not. The alt text comes from
+  `fotografias` in _data/configuracao.yml.
+  Params: slot (required), shape (arch | tall | wide), fallback (another slot to show
+  while this one has no file), eager (true for the first image of a page).
+  The width and height attributes are the recommended size for each shape.
 {%- endcomment -%}
-{%- assign photo_src = site.data.settings.images[include.slot] -%}
-<figure class="photo photo--{{ include.shape | default: 'tall' }}" data-photo-slot="{{ include.slot }}">
-  {%- if photo_src and photo_src != "" %}
-  <img src="{{ photo_src | prepend: '/assets/img/' | relative_url }}" alt="{{ site.data[page.lang].image_alt[include.slot] | escape }}"{% if include.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+{%- include photo-find.html slot=include.slot -%}
+{%- assign photo_alt_slot = include.slot -%}
+{%- if photo_file == nil and include.fallback -%}
+  {%- include photo-find.html slot=include.fallback -%}
+  {%- assign photo_alt_slot = include.fallback -%}
+{%- endif -%}
+{%- assign photo_shape = include.shape | default: "tall" -%}
+{%- case photo_shape -%}
+  {%- when "arch" -%}{%- assign photo_w = 1100 -%}{%- assign photo_h = 1400 -%}
+  {%- when "wide" -%}{%- assign photo_w = 1600 -%}{%- assign photo_h = 1200 -%}
+  {%- else -%}{%- assign photo_w = 1200 -%}{%- assign photo_h = 1500 -%}
+{%- endcase -%}
+<figure class="photo photo--{{ photo_shape }}" data-photo-slot="{{ include.slot }}">
+  {%- if photo_file %}
+  <img src="{{ photo_file.path | relative_url }}" alt="{{ s.fotografias[photo_alt_slot][lang] | escape }}" width="{{ photo_w }}" height="{{ photo_h }}"{% if include.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
   {%- else %}
   <svg class="photo__placeholder" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <rect width="400" height="500" fill="#EADFCE"/>
